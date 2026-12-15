@@ -1,0 +1,54 @@
+\documentclass{standalone}
+\usepackage{standalone}
+
+\begin{document}
+\chapter{Study I: The Commitment Test}\label{ch:7}
+Of the three mechanisms, commitment makes the clearest testable prediction. If a wrong early token really pushes the errors that follow, then repairing that token at the point where the answer went wrong should reduce the errors after it. This chapter tests that prediction in an experiment on three models, with hypotheses and thresholds pre-specified before scoring, and reports what happened, including the parts that did not go as the account expected.
+
+\section{Hypotheses}
+\begin{itemize}
+\item H1, commitment. Replacing the wrong fact with the correct one at the point where the answer first went wrong should reduce later errors compared with the uncorrected original.
+\item H2, knowledge check. Where the replacement helps, the model should also answer the same fact correctly when asked on its own, with nothing earlier to build on.
+\item H3, control. The correct-fact replacement should help more than replacing the wrong fact with a different wrong fact. Otherwise the effect might come from editing the answer at all, whatever it is changed to.
+\end{itemize}
+\section{Method}
+We drew 200 hard questions from SimpleQA~\cite{wei2024} with a fixed random seed, so the sample can be regenerated exactly. Three models, GPT-OSS-120B, ALLaM-2-7B and Qwen3.6-27B, answered all 200 through one provider under identical decoding settings, giving 600 baseline answers. In 128 of these the model stated a wrong fact and then built further claims on it. We used 111 of them and set aside 17 in which the model hedged or refused instead of committing to something specific enough to correct.
+
+Every usable case went through four conditions (Figure~\ref{fig:commitment}):
+
+\begin{itemize}
+\item A, the untouched original answer;
+\item B, the answer cut at the first wrong fact, the correct fact put in its place, and the model asked to continue;
+\item C, the same question asked on its own in a fixed rephrasing, to see whether the model knew the fact;
+\item D, the answer cut at the same point, a different wrong fact put in its place, and the model asked to continue (the control).
+\end{itemize}
+Two annotators scored every response independently and without knowing the condition. Agreement was almost perfect on the scale of Landis and Koch~\cite{landis1977}: Cohen's $\kappa = 0.94$ for whether a continuation contained a later error ($n = 333$), and 1.00 for whether the isolated answer was correct ($n = 111$) and whether the model abstained ($n = 222$). Two choices were not fixed before scoring, and we disclose both. First, the hypothesis tests use the first annotator's scores; the second annotator's scores were used for the agreement figures and lead to the same conclusions (later error falling from 97.2\% to 50.0\%, $p = 2.35 \times 10^{-14}$). Second, an early version of the analysis indexed items by question alone, which let one model's rows overwrite another's and left 90 items. The corrected analysis indexes by question and model together and uses all 111 items. Every number below comes from the corrected analysis. The 90-item version gave the same overall result (93.3\% falling to 46.7\%), and we mention it only to keep the correction on record.
+
+\section{Deviations from the Pre-specified Plan}
+Three deviations occurred. The first question pool, which we wrote ourselves, produced almost no qualifying errors and was replaced with the SimpleQA sample above. Qwen3.6-27B's reasoning mode exceeded the planned 1,024-token budget almost every time, so the budget was doubled to 2,048 tokens for that model; 47 of its responses still exceeded it and were excluded rather than scored. Finally, the isolated-question condition first reused the original question's exact wording, which at temperature 0 simply repeated the original answer. We replaced it with one fixed rephrasing template applied to every item.
+
+\section{Results}
+\subsection{Repairing the First Error Halves Later Errors}
+Across the 106 cases with a later error that could be compared (the five cases where the model refused after the repair were excluded), the share of answers with a later error fell from 92.5\% to 48.1\% after the correct-fact replacement. This 44.3-point drop is more than twice the 20-point threshold set before data collection. An exact McNemar test (50 items improved, 3 worsened) gives $p = 5.5 \times 10^{-12}$ (Benjamini-Hochberg corrected $q = 1.1 \times 10^{-11}$), and the mean number of failing claims per answer fell from 1.70 to 0.75. The direction was the same in every model: ALLaM-2-7B went from 94.2\% to 50.7\% ($n = 69$, $p = 1.5 \times 10^{-8}$), Qwen3.6-27B from 100\% to 42.1\% ($n = 19$, $p = 0.001$) and GPT-OSS-120B from 77.8\% to 44.4\% ($n = 18$, $p = 0.11$, where the small sample leaves it short of significance on its own). No original answer corrected itself. Stopping a flawed answer where it goes wrong and continuing from a corrected point clearly reduces the errors that follow: the point where an answer first goes wrong shapes much of what comes after.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{./img/fig3_commitment}
+\caption[Effect of repairing the first wrong fact in Study I]{(a) Repairing the first wrong fact cuts later error from 92.5\% to 48.1\% ($n = 106$, $p = 5.5 \times 10^{-12}$). (b) The direction is the same in each model; GPT-OSS-120B alone falls short of significance on its small sample ($n = 18$, $p = 0.11$). (c) Swapping in a different wrong fact helps just as much ($n = 97$, $p = 0.38$), so correctness itself is not shown to be what helps.}
+\label{fig:commitment}
+\end{figure}
+\subsection{The Models Did Not Know the Correct Answer}
+Asked the same question on its own, the models gave the right answer on only 2 of the 111 items (1.8\%), and on just 1 of the 50 items where the repair had removed every later error. If the strongest version of the account were true, and the model knew the truth but was blocked from saying it, this number should be high. It is not. In nearly all the cases where the repair worked, the model did not reliably know the fact.
+
+\subsection{The Control Worked as Well as the Correction}
+On the 97 items where both replacements could be compared, the correct-fact replacement left 54.6\% of answers free of later errors, and the wrong-fact control left 60.8\%. The control was slightly ahead. An exact McNemar test (13 items against 19) gives $p = 0.38$, and the planned z-test agrees ($z = -0.87$, $p = 0.38$). Refusals were somewhat more common after a wrong replacement than after a correct one (12 against 5), but the difference was not significant ($p = 0.065$). The data therefore cannot show that correctness itself, rather than any interruption at the point of the first error, is what helps. This could be a true null result or an underpowered one, and the data cannot tell the two apart.
+
+\section{What the Study Shows}
+The three results point in different directions, and that is the main finding. Something causal happens at the point of the first error, since H1 holds by a wide margin. But the models rarely had the knowledge they were supposedly prevented from using, which rules out the strongest version of the commitment account, and the control gives no reason to credit correctness over interruption. Interrupting a model's commitment to an early mistake helps, for reasons this experiment does not fully explain. Anyone inclined to read more into the result should keep the 2-of-111 isolated-knowledge rate in mind.
+
+\textbf{Reading through attention.} The study does not switch attention off, but its result fits the context route described in Section 4.4. Once the first fact was replaced, the rest of the answer followed the new context, and it did so just as much when the replacement was a different wrong fact. This fits the view that what changed the continuation was the content available in the model's own answer, not whether that content was correct, although the experiment cannot rule out other explanations.
+
+\begin{keybox}
+Repairing the first wrong fact cut later errors from 92.5\% to 48.1\% ($p = 5.5 \times 10^{-12}$). The models could rarely state the correct fact on their own (2 of 111 items), and swapping in a different wrong fact helped just as much.
+\end{keybox}
+\end{document}

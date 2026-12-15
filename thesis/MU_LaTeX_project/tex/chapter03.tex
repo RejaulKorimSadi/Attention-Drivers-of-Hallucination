@@ -1,0 +1,51 @@
+\documentclass{standalone}
+\usepackage{standalone}
+
+\begin{document}
+\chapter{Hallucination: Definitions and Prior Work}\label{ch:3}
+This chapter reviews what is already known about hallucination: how it is defined, why it is thought to happen, how it is measured and reduced, and what nearby research areas have found. For each body of work we ask what it lets us conclude and where it stops. The chapter ends by stating the gap this thesis addresses.
+
+\section{What Counts as a Hallucination}
+The word has no single agreed meaning. In summarisation research, Maynez et al.~\cite{maynez2020} separated intrinsic hallucinations, which contradict the source text, from extrinsic hallucinations, which add information that the source cannot confirm. Ji et al.~\cite{ji2023} extended this split across natural language generation. For large language models, where there is often no source text at all, Huang et al.~\cite{huang2025} distinguish factuality errors, which conflict with real-world facts, from faithfulness errors, which ignore the user's instructions or the given context. Alansari and Luqman~\cite{alansari2026} give a recent survey of these schemes. Some researchers prefer the word ``confabulation'' for the subset of errors that are both wrong and arbitrary~\cite{farquhar2024}.
+
+In this thesis we use a simple working definition: a hallucination is a fluent output that states something false or unsupported without signalling doubt. The last part matters. A wrong answer that says ``I am not sure, but...'' is less harmful than the same answer stated plainly, so we measure confidence as well as correctness.
+
+\section{Why Models Hallucinate: Explanations So Far}
+Existing explanations fall into four groups.
+
+\begin{itemize}
+\item \textbf{Data.} Models answer questions about rare entities much worse than about common ones~\cite{kandpal2023,mallen2023}. They also repeat popular misconceptions, which TruthfulQA was built to catch~\cite{lin2022}, and training on text produced by earlier models can narrow what a model learns~\cite{shumailov2024}.
+\item \textbf{Training.} The next-token objective rewards probable text. Kalai et al.~\cite{kalai2025} argue that hallucination is a predictable result of training and evaluation that reward guessing over admitting uncertainty, in the same way that a multiple-choice exam rewards guessing.
+\item \textbf{Generation.} Exposure bias~\cite{ranzato2016} has been linked directly to hallucination in translation~\cite{wang2020}. Zhang et al.~\cite{zhang2024} showed that once a model commits to a wrong claim, it often adds further wrong claims to support it, even when it could recognise them as wrong on their own, an effect they call snowballing.
+\item \textbf{Theory.} Xu et al.~\cite{xu2024} argue formally that hallucination cannot be fully removed from any computable language model, because no such model can learn every computable function.
+\end{itemize}
+Taken together, this work explains why hallucination is common. What it rarely does is tie a specific error to a specific part of the architecture and then test that link with a controlled change. That is the step this thesis tries to take.
+
+\section{Measuring and Detecting Hallucination}
+Most measurement uses question-answering benchmarks with known answers. This thesis uses four: TruthfulQA~\cite{lin2022}, TriviaQA~\cite{joshi2017}, MMLU~\cite{hendrycks2021} and SimpleQA, a set of short, hard factual questions with a single correct answer~\cite{wei2024}. Benchmarks measure how often a model is wrong, but not why.
+
+A second line of work tries to detect hallucination as it happens. Farquhar et al.~\cite{farquhar2024} sample several answers and measure how much their meanings disagree; high disagreement signals likely confabulation. Kadavath et al.~\cite{kadavath2022} and Azaria and Mitchell~\cite{azaria2023} show that a model's internal state often contains usable information about whether its answer is correct, even when the answer does not show it. A related idea is calibration: a well-calibrated model's confidence matches how often it is right~\cite{guo2017}. Chapter 8 tests a simple, visible form of this: whether the wording of an answer signals doubt when the answer is wrong.
+
+\section{Reducing Hallucination}
+Several methods reduce hallucination without removing it. Retrieval gives the model relevant text to read~\cite{lewis2020}, which helps on rare facts but makes the answer only as good as what is retrieved. Post-training with human preferences~\cite{ouyang2022,rafailov2023} can teach models to refuse or hedge more often. Inference-time intervention shifts the activity of a small set of attention heads and raised truthfulness on TruthfulQA from 32.5\% to 65.1\% for an instruction-tuned LLaMA model~\cite{li2023}. Model editing changes individual stored facts directly~\cite{meng2022}. Each of these methods works on one part of the system, which supports the idea that different parts contribute different errors, but none of the studies sets out to separate those contributions.
+
+\section{Mechanistic Studies}
+A further line of work examines the model's internals directly. Elhage et al.~\cite{elhage2021} give transformer circuits a mathematical vocabulary, Olsson et al.~\cite{olsson2022} link induction heads to in-context learning, and Meng et al.~\cite{meng2022} locate factual associations in specific layers. Two recent studies look directly at hallucination. Ferrando et al.~\cite{ferrando2025} found directions inside Gemma 2 models that signal whether the model recognises an entity, and showed that pushing on these directions changes whether the model refuses or answers about it. Lindsey et al.~\cite{lindsey2025} traced a similar circuit in Claude 3.5 Haiku: by default the model leans toward saying it cannot answer, and a ``known entity'' signal switches this default off. When that signal fires for a name the model does not really know, the model answers confidently anyway. These methods start from a chosen behaviour and search inward with full access to the weights.
+
+Most practitioners have only the model's output. This thesis sits between output-based classifications and weight-based mechanisms: it reasons from the architecture to failures that can be observed, and tests its claims by changing the input or the model rather than inspecting the weights. The individual mechanisms it relies on are already documented, including exposure bias~\cite{ranzato2016,wang2020}, positional effects in attention~\cite{liu2024,xiao2024} and error snowballing~\cite{zhang2024}. What is new is treating them as separate sources of failure and testing whether they can be separated.
+
+\section{Prompt Sensitivity and Identity Effects}
+Small changes in wording move model accuracy more than one might expect~\cite{zhao2021,sclar2024}, and the structure of a prompt changes the reasoning a model returns~\cite{wei2022}. A separate body of work shows that these systems do not treat all users alike. Documented effects include gender associations with occupations~\cite{bolukbasi2016,kotek2023}, hidden bias against speakers of particular dialects~\cite{hofmann2024}, agreement with a user's stated opinion~\cite{sharma2024} and stated reasoning that differs from the real basis for an answer~\cite{turpin2023}. Bender et al.~\cite{bender2021} raised these concerns early, and Gallegos et al.~\cite{gallegos2024} and Chu et al.~\cite{chu2024} survey how they are measured.
+
+These two literatures are usually kept apart. We take from them a connection they leave unstated: sensitivity to wording and sensitivity to identity may be the same behaviour, one acting on the words of a question and the other on the words of a claimed identity. Chapter 8 measures both on the same models, in the same session, under one protocol.
+
+\section{Context Against Memory}
+When a prompt contains information that conflicts with what the model learned, the model has to choose between the two. Longpre et al.~\cite{longpre2021} found that question-answering models often ignored a passage and gave the answer they had memorised. Xie et al.~\cite{xie2024} found the opposite for recent large models: they were highly receptive to outside evidence that conflicted with their memory, as long as the evidence was coherent. Liu et al.~\cite{liu2024} showed that where information sits in a long context also matters, with information in the middle used least. These studies compare models that differ in many ways at once. Chapter 10 asks which part of the architecture is responsible by comparing models that are matched in everything except how they mix context.
+
+\section{Models as Judges}
+Rule-based interface evaluation goes back to Nielsen's~\cite{nielsen1994} usability heuristics and Miller's~\cite{miller1956} work on the limits of short-term memory. Miniukovich and De Angeli~\cite{miniukovich2015} made visual complexity measurable, and the heuristic scorer in Chapter 9 follows from that work. The RICO dataset~\cite{deka2017} supplies the mobile screens. Language models have mostly entered this area as judges of other models' text~\cite{liang2023,zheng2023}, and Wang, Li, and Li~\cite{wang2023} used them to interact with interfaces rather than rate them. Whether a model's numeric rating of interface quality tracks a rule-based standard at scale had not been tested. Chapter 9 tests it.
+
+\section{Research Gap}
+Taken together, these literatures leave a gap. One describes failures from the outside, one from inside the weights, one shows that behaviour shifts with wording and identity, and one rarely asks whether any of this carries over to a different task. None ties a type of error to a part of the architecture and then tests that link with controlled changes that need only query access or matched open models. This thesis tries to fill that gap with a structural account (Chapter 4), direct checks of each mechanism (Chapter 6), a controlled test of commitment (Chapter 7), a broad study of input sensitivity (Chapter 8), a change of task (Chapter 9) and an isolation of attention, the mechanism at the centre of the account (Chapter 10).
+
+\end{document}

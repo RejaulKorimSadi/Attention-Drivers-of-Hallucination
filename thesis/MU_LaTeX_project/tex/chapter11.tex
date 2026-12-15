@@ -1,0 +1,52 @@
+\documentclass{standalone}
+\usepackage{standalone}
+
+\begin{document}
+\chapter{Discussion}\label{ch:11}
+Each study on its own leaves room for doubt. The direct tests in Chapter 6 use one small model and a handful of prompts. The commitment test rests on 111 items from three models, and its control on 97. Study II measures behaviour, not mechanism. Study III does not say which rater is right. Study IV compares architecture families that differ in more than context mixing. None of them alone forces a conclusion.
+
+What is harder to dismiss is that they point the same way. A structural account, three direct checks, a controlled commitment experiment, a five-model study of input sensitivity, a change of task to judging and an architecture-controlled comparison were each designed without knowing the others' results. They keep returning the same pattern: these systems respond to the statistical features of their input, not to whether the output is true, and where attention could be isolated, it was the part that carried a misleading input into the answer. This agreement across different designs, more than any single p-value, is the argument of the thesis. This chapter answers the research questions, compares the results with earlier work and sets out the threats to validity.
+
+\section{Answers to the Research Questions}
+\textbf{RQ1: How does a model turn a prompt into an answer, what does attention do, and where are the safeguards missing?} Chapter 2 traced a prompt through tokenization, embeddings, attention, feed-forward layers and decoding. Chapter 4 placed attention at the centre, as the only route by which context reaches a new token, and identified three places where nothing checks for truth: attention, the training objective and one-way decoding.
+
+\textbf{RQ2: Do attention and the supporting mechanisms fail as predicted?} In a small, controlled setting, yes. On GPT-2, attention favoured familiar associations over the words that decide the answer, and the objective and decoding each produced their predicted failure (Chapter 6). These checks show that the failures exist, not how often they occur in large models.
+
+\textbf{RQ3: Does repairing the first error help because the model knew the answer?} No. Repair cut later errors by 44.3 points, but the models knew the fact on its own in only 2 of 111 cases, and a different wrong fact helped as much as the correct one (Chapter 7). Interrupting the commitment matters; the reason is not settled.
+
+\textbf{RQ4: How much do wording, rarity and identity change behaviour?} Substantially, and in every model. Ambiguous wording raised the odds of error about fourfold within a question, rare topics added to it, three-quarters of wrong answers were unhedged, and any stated identity lengthened answers by about 45\%. The prediction that experts would receive fewer safety warnings failed (Chapter 8).
+
+\textbf{RQ5: Do models used as judges differ from a standard in a structured way?} Yes. Much of the apparent disagreement was a constant offset; the models tracked real screen structure weakly; and asking for several scores in one response created correlation between them (Chapter 9).
+
+\textbf{RQ6: Does removing attention change how models fail?} It depends on the failure. Free recall was unchanged, but attention models followed a false planted line far more often than matched state-space models, even for facts both knew (Chapter 10).
+
+\section{Is Attention a Structural Driver?}
+In the bounded sense stated in Chapter 1, yes. The most direct evidence is Chapter 10: with data, tokenizer and size held fixed, the attention models followed a planted false line far more often than their state-space partners, in every pair from 410M to 2.8B and even for facts both models knew. Chapter 6 showed attention favouring familiar associations over the words that decide the answer, and Chapters 7 to 9 showed that changing what the model reads, including its own earlier words, steers the answer in current models. The same evidence sets the limit: removing attention left plain recall unchanged, so attention does not explain failures to recall a fact the model never learned.
+
+The two supporting mechanisms also failed as predicted in direct tests, and commitment was tested further under control, with a large effect whose cause is not settled. The account does not claim that architecture matters more than data in general, because that comparison was never run. Its claim about data, that data amplifies rather than causes, remains an argument supported only indirectly: rare topics failed more often (Chapter 8), which fits the amplifier role, and matched training data removed data as an explanation for the difference between attention and state-space models (Chapter 10).
+
+\section{What Each Component Decides}
+The clearest way to summarise the studies is to state what each part of the model decides. Context mixing decides whether a defect in the input becomes an error in the output, which is the attention result. Commitment decides how far an error spreads once it appears, which is the commitment result. On long-tail questions the first error itself comes from missing knowledge rather than a suppressed truth, which is what the knowledge check and the free-recall result indicate. Data supplies the defects, and the three components decide what happens to them (Figure~\ref{fig:roles}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{./img/fig10_roles}
+\caption[What each component decides]{What each component decides, and why, on this account, data is the amplifier rather than the cause.}
+\label{fig:roles}
+\end{figure}
+\section{Relation to Earlier Work}
+Several results agree with earlier findings and extend them. The rarity effect in Chapter 8 matches the long-tail findings of Kandpal et al.~\cite{kandpal2023} and Mallen et al.~\cite{mallen2023}, now measured within the same questions under two wordings. The weak link between hedging and correctness fits the argument of Kalai et al.~\cite{kalai2025} that models are rewarded for confident guessing. The commitment result agrees with the snowballing effect of Zhang et al.~\cite{zhang2024}, but our knowledge check adds a qualification: in our sample the models usually did not know the correct fact, so the repair did not help by unlocking hidden knowledge. In the context-conflict literature, our matched pairs suggest that part of the difference between receptive and stubborn models~\cite{longpre2021,xie2024} may lie in how the architecture mixes context, although our comparison cannot separate attention from every other difference between the two families.
+
+\section{Threats to Validity}
+\begin{itemize}
+\item \textbf{Internal validity.} In Chapter 7 the control matched the correction, so we cannot say what part of the repair helps. In Chapter 10 the architecture families differ in more than context mixing. Several analysis choices were not fixed in advance; each is disclosed where it occurs (Sections 7.2, 7.3 and 8.2).
+\item \textbf{Construct validity.} Hedging was judged from wording, not from the model's internal probabilities. Answer length was measured, not answer quality. In Chapter 8 the first labels counted requests for clarification as errors until a label audit corrected this, which shows how much depends on scoring rules.
+\item \textbf{Architecture mix.} Two of the five models in Chapter 8 (Qwen3-Next and Nemotron 3 Super) are hybrids that replace most attention layers with linear-attention or Mamba layers (Section 2.11). The wording and rarity effects appeared in all five models, so Chapter 8 shows input sensitivity across designs; it says nothing specific about attention, which is why Chapter 10 isolates attention separately.
+\item \textbf{External validity.} All models are open-weight, all prompts are in English, and the hosted models were tested in a single deterministic setting. GPT-2 and the Chapter 10 models are small by current standards. The results may not transfer to closed commercial systems, to other languages or to sampling at higher temperatures.
+\item \textbf{Statistical validity.} Some samples are small: the Chapter 6 probes (5 to 15 prompts), GPT-OSS-120B in Chapter 7 (18 items) and the control comparison (97 items). Null results in these samples are not evidence of absence. Where many tests were run, we corrected for multiple comparisons.
+\item \textbf{Contamination.} Benchmark questions may appear in the models' training data. A set of newer questions was prepared for Chapter 8 but not run, so this risk is not controlled.
+\end{itemize}
+\section{Limits of the Claims}
+This thesis does not claim that architecture matters more than data in general, which was not tested. It does not claim that attention causes every hallucination: the title's claim is limited to errors that start in the context, and the free-recall result in Chapter 10 rules out the general version. It does not claim that the commitment effect is explained, since the knowledge check and the control both complicate it. It does not claim that either rater in Chapter 9 is closer to human judgment. And the null result for H3 in Chapter 7 is not evidence of absence, because 97 paired items cannot rule out a smaller real effect.
+
+\end{document}

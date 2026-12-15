@@ -1,0 +1,56 @@
+\documentclass{standalone}
+\usepackage{standalone}
+
+\begin{document}
+\chapter{Introduction}\label{ch:1}
+Large language models have moved from research labs into daily life in a few years. People use them to draft emails, explain lecture notes, write code and look up facts. Behind all of these uses is one kind of system: a neural network trained on a very large amount of text to predict what comes next.
+
+These systems are useful, and they are also wrong in a particular way. Ask a language model an obscure question and it will usually answer. If the answer is wrong, it rarely sounds wrong. It arrives in the same even tone as a correct answer, with no warning and nothing in the wording that would make a reader check it. In these systems, sounding confident says little about being right.
+
+This problem is called hallucination: a model stating something false or unsupported with the same fluency it uses for the truth. It has been studied widely. Researchers have sorted it into types, such as errors that contradict the given input and errors that cannot be checked against it, and have counted it on many benchmarks. These descriptions are useful, but they say what kind of error appeared, not which part of the model produced it. This thesis tries to answer the second question, with a focus on one part: the attention mechanism, which decides what context each new token draws on.
+
+\section{Problem Statement}
+Suppose a deployed system names the wrong employer for a well-known person. Calling this an extrinsic hallucination is accurate, but it does not tell an engineer what to fix, because at least three different causes fit the same label. The wrong employer might come from co-occurrence: two names appear together so often in training text that the model links them. It might come from frequency: the wrong employer is simply the more common completion, and nothing in training rewarded the rarer true one. Or it might come from commitment: something the model wrote a sentence earlier pushed the rest of the answer in a direction it could not undo. Each cause calls for a different fix, yet all three end up under one label. Two of the three run through attention: the co-occurrence link is learned and applied by attention, and an earlier sentence can steer the answer only because attention reads it at every later step. This thesis tries to separate the causes, and it asks in particular how much of the failure attention carries.
+
+\section{Central Claim}
+Our claim is that attention is a structural driver of hallucination in standard transformer language models. Attention decides which parts of the context shape each new token, and it weighs them by learned association, not by whether they are true. A misleading cue in the prompt, a false passage supplied as context or a wrong token the model has just written is therefore carried into the answer with the same fluency as a true one. Two other design decisions set the conditions: the training objective decides which associations attention learns, and one-way decoding fixes each attended token in place. Data problems make these failures worse, but in our account they act on the architecture rather than replacing it as the cause. We also argue that the same sensitivity to context that makes a model confidently wrong about a fact makes it change its answer depending on who it thinks is asking.
+
+The claim has a limit, which we state from the start and test in Chapter 10: attention drives errors that start in the context, not failures to recall a fact the model never learned. The rest of the thesis states the claim carefully, tests it, and shows where the tests support it only in part.
+
+\section{Research Questions}
+\begin{itemize}
+\item RQ1. How does a large language model turn a prompt into an answer, what role does attention play in that process, and which parts remove a safeguard against error?
+\item RQ2. Do attention and the two supporting mechanisms each fail in the way the structure predicts?
+\item RQ3. When a model's first error is corrected partway through an answer, does the correction help because the model already knew the right answer, or for some other reason?
+\item RQ4. How much do wording, topic rarity and a stated user identity change accuracy, confidence and behaviour, and does the pattern hold across independently trained models?
+\item RQ5. When a model is used to judge rather than to answer, does it differ from a standard in a structured, describable way?
+\item RQ6. When attention is replaced by a non-attention mechanism at matched scale and data, does the way the model fails change?
+\end{itemize}
+RQ6 is the most direct test of the title claim. RQ3 to RQ5 ask how context, including the model's own earlier output and cues about the user, steers the answer in current models. They test the route that attention provides, but they do not switch attention off.
+
+\section{Contributions}
+Much of this thesis builds on known results about individual mechanisms. Its own contributions are the following.
+
+\begin{itemize}
+\item \textbf{An attention ablation with a known-facts control.} We compare attention and state-space models matched on training data, tokenizer and size, and repeat the test on facts both models knew. This control rules out the objection that the state-space model simply could not read the passage.
+\item \textbf{A plain account of the whole architecture, centred on attention.} Chapter 2 explains each part of a modern LLM, and Chapter 4 connects attention, and two design decisions that shape it, to specific kinds of error.
+\item \textbf{A second way to classify errors, by cause.} Existing classifications describe how an output relates to a reference. We add a classification by cause (context mixing, the training objective, or commitment) that can be applied with query access alone. An output label describes a failure; a cause label points to what should change.
+\item \textbf{A controlled test of commitment.} Our repair experiment adds two checks to ``fix the error and see what happens'': a control that swaps in a different wrong fact, and a test of whether the model knew the fact on its own. Together they show that the repair effect is large (44.3 points) and that it does not depend on the model secretly knowing the truth (it answered correctly on only 2 of 111 items).
+\item \textbf{Hallucination and identity effects measured together.} These are usually studied by separate research communities. To our knowledge, this is the first work to measure both on the same models, in the same session, under one pre-registered protocol.
+\item \textbf{A bias-aware account of models as judges.} With 270,000 ratings, we show that apparent near-zero agreement between model ratings and a heuristic is largely a constant offset that standard agreement scores hide.
+\end{itemize}
+\section{Scope}
+This thesis studies text-based language models that generate answers one token at a time. It uses open-weight models, so that every result can be checked by others. It does not study closed commercial systems directly, it does not train new models from scratch, and it does not propose a new method that removes hallucination. Some plausible sources of error, such as tokenization and position encoding, are described in Chapter 2 but not tested. Attention is the focus. The training objective and decoding are treated as the conditions under which attention works, and they are tested as far as needed to separate their effects from those of attention. We report what we measured, and we say clearly where a claim is an argument rather than a measurement.
+
+\section{Organisation of the Thesis}
+The thesis moves from background to evidence. Chapter 2 explains how a large language model works, from tokens to training. Chapter 3 reviews what is known about hallucination and related problems. Chapter 4 sets out our account: attention as a structural driver of hallucination, with two supporting mechanisms, each linked to a type of error. Chapter 5 describes the research design shared by the studies. Chapter 6 shows attention and the two supporting mechanisms failing directly on GPT-2. Chapter 7 tests commitment in an experiment with pre-specified hypotheses. Chapter 8 widens the scope to five models and asks how wording, topic rarity and claimed identity change behaviour. Chapter 9 uses models as judges instead of answerers. Chapter 10 isolates attention with matched model pairs, the most direct test of the title claim. Chapter 11 reads the studies together and lists the threats to their validity, and Chapter 12 concludes. Figure~\ref{fig:roadmap} shows how the chapters connect.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{./img/fig_c1_roadmap}
+\caption[Roadmap of the thesis]{How the chapters connect. Background and the account of attention as a driver lead to a shared research design; five studies test the account, with Study IV as the direct test of attention; the last two chapters bring the results together.}
+\label{fig:roadmap}
+\end{figure}
+Every study in the thesis comes from our own research: the structural account and its first tests from R1~\cite{sadi2026r1}, the commitment experiment from P3~\cite{sadi2026p3}, the confidence-and-identity study from R2~\cite{sadi2026r2}, the rating study from R3~\cite{sadi2026r3} and the attention ablation from P5~\cite{sadi2026p5}. Each study is reported with its own limits, and none relies on the others for its conclusions.
+
+\end{document}

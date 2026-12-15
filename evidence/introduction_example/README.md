@@ -1,6 +1,6 @@
 <div align="center">
 
-<sub><a href="../../">MRI of a Mad Machine</a> › <a href="../../#09-inside-this-repository">evidence</a> › <b>Introduction example</b></sub>
+<sub><a href="../../">Attention as a Structural Driver of Hallucination</a> › <a href="../../#09-inside-this-repository">evidence</a> › <b>Introduction example</b></sub>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../../assets/d01-dark.svg">
@@ -36,6 +36,6 @@ File: [`gpt2_association_prompts_outputs.csv`](gpt2_association_prompts_outputs.
 
 <div align="center">
 
-<sub><a href="../study_A_attention_ablation/">Study A · The Attention Ablation Test</a> · <a href="../study_B_commitment_repair/">Study B · Commitment repair</a> · <a href="../study_C_confidence_and_identity/">Study C · Confidence and identity</a> · <a href="../../verification/">Verification</a> · <a href="../../thesis/MRI_of_a_Mad_Machine_Thesis.pdf">Thesis PDF</a></sub>
+<sub><a href="../study_A_attention_ablation/">Study A · The Attention Ablation Test</a> · <a href="../study_B_commitment_repair/">Study B · Commitment repair</a> · <a href="../study_C_confidence_and_identity/">Study C · Confidence and identity</a> · <a href="../../verification/">Verification</a> · <a href="../../thesis/Attention_Hallucination_Thesis.pdf">Thesis PDF</a></sub>
 
 </div>

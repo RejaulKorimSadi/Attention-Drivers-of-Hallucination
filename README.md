@@ -3,18 +3,18 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg">
-  <img src="assets/hero-dark.svg" width="100%" alt="MRI of a Mad Machine: The Structural Origins of Hallucination">
+  <img src="assets/hero-dark.svg" width="100%" alt="Attention Mechanisms as Structural Drivers of Hallucination in Large Language Models">
 </picture>
 
 <br>
 
-<a href="thesis/MRI_of_a_Mad_Machine_Thesis.pdf"><img alt="Thesis PDF" src="https://img.shields.io/badge/READ_THE_THESIS-PDF_·_37_pages-FF5D4F?style=for-the-badge&labelColor=0E131A"></a>
+<a href="thesis/Attention_Hallucination_Thesis.pdf"><img alt="Thesis PDF" src="https://img.shields.io/badge/READ_THE_THESIS-PDF_·_92_pages-FF5D4F?style=for-the-badge&labelColor=0E131A"></a>
 <a href="#08-every-number-is-checked"><img alt="Verified" src="https://img.shields.io/badge/NUMBERS_RE--VERIFIED-132_%2F_132-6FE3D3?style=for-the-badge&labelColor=0E131A"></a>
 <a href="https://doi.org/10.17605/OSF.IO/CS967"><img alt="OSF" src="https://img.shields.io/badge/STUDY_C-PRE--REGISTERED_·_OSF-F2B460?style=for-the-badge&labelColor=0E131A"></a>
 <a href="#09-inside-this-repository"><img alt="Open data" src="https://img.shields.io/badge/DATA_+_CODE-OPEN-7AA7FF?style=for-the-badge&labelColor=0E131A"></a>
-<a href="https://rejaulkorimsadi.github.io/MRI-of-a-Mad-Machine/"><img alt="Website" src="https://img.shields.io/badge/WEBSITE-3D_VIEW-ECF0F3?style=for-the-badge&labelColor=0E131A"></a>
+<a href="https://rejaulkorimsadi.github.io/Attention-Drivers-of-Hallucination/"><img alt="Website" src="https://img.shields.io/badge/WEBSITE-3D_VIEW-ECF0F3?style=for-the-badge&labelColor=0E131A"></a>
 
-<sub><b>B.Sc. thesis</b> · Department of Computer Science and Engineering · Metropolitan University, Sylhet · November 2026</sub>
+<sub><b>B.Sc. thesis</b> · Department of Computer Science and Engineering · Metropolitan University, Sylhet · December 2026</sub>
 
 <sub><a href="#01-the-claim">The claim</a> · <a href="#02-the-scan-result">Scan result</a> · <a href="#04-study-a--attention">Study A</a> · <a href="#05-study-b--commitment">Study B</a> · <a href="#06-study-c--the-surface">Study C</a> · <a href="#07-how-a-confident-error-is-assembled">Synthesis</a> · <a href="#08-every-number-is-checked">Verification</a> · <a href="#3d-model">3D model</a> · <a href="#10-reproduce-it">Reproduce</a></sub>
 
@@ -2180,12 +2180,14 @@ endsolid mri_of_a_mad_machine
 <summary><b>Full file tree</b></summary>
 
 ```text
-MRI-of-a-Mad-Machine/
+Attention-Drivers-of-Hallucination/
 ├── README.md                          this page (light and dark artwork)
 ├── docs/                              this page and the three study pages as a website
 ├── thesis/
-│   ├── MRI_of_a_Mad_Machine_Thesis.pdf        the thesis, 37 pages
-│   └── source/                        LaTeX, figure scripts, figures, ledger generator
+│   ├── Attention_Hallucination_Thesis.pdf  the final thesis, 92 pages
+│   ├── MU_LaTeX_project/              LaTeX source of the final thesis (MU template)
+│   ├── earlier_version/               the earlier 37-page version (PDF)
+│   └── source/                        LaTeX, figure scripts and ledger of the earlier version
 ├── evidence/
 │   ├── study_A_attention_ablation/    THE ATTENTION ABLATION TEST (own page, own 3D model)
 │   │   ├── code/, data/               free recall: outputs, blind sheet, two annotators
@@ -2216,15 +2218,19 @@ MRI-of-a-Mad-Machine/
 
 | Chapter | Content |
 |---|---|
-| 1 Introduction | The confident error, the question, the central claim, research questions, contributions |
-| 2 Background | How a model produces an answer, and the work this thesis builds on |
-| 3 Method | One intervention and one falsifiable prediction per component; safeguards; statistics |
-| 4 Study A | Attention decides whether a false context wins |
-| 5 Study B | Commitment decides how far an error spreads |
-| 6 Study C | The output does not reveal the guess |
-| 7 Synthesis | The component map and how a confident hallucination is assembled |
-| 8 Conclusion | |
-| A–C Appendices | Verification ledger, design record, reproduction commands |
+| 1 Introduction | The confident error, attention as a structural driver (the central claim), research questions, contributions |
+| 2 How Large Language Models Work | Tokens, embeddings, self-attention, feed-forward layers, decoding, recent architectures and reasoning models |
+| 3 Hallucination: Definitions and Prior Work | Taxonomies, causes, detection and mitigation, and the gap this thesis fills |
+| 4 Attention as a Structural Driver of Hallucination | Attention as the central mechanism; the objective and decoding as supporting mechanisms; data as amplifier |
+| 5 Research Design | Shared methods, models, annotation and statistics for the five studies |
+| 6 First Tests on GPT-2 | Attention, the objective and decoding each fail as predicted in direct probes |
+| 7 Study I: The Commitment Test | Study B in this repository: repairing the first wrong fact (92.5% to 48.1%) |
+| 8 Study II: Confidence Under Pressure | Study C in this repository: wording, rarity, hedging and identity (pre-registered) |
+| 9 Study III: The Model as Judge | 270,000 ratings of 15,000 mobile screens (paper R3) |
+| 10 Study IV: Isolating Attention | Study A in this repository: the Attention Ablation Test, the direct test of the title claim |
+| 11 Discussion | Answers to the six research questions, threats to validity, limits |
+| 12 Conclusion | Summary, practical implications, future work |
+| A–B Appendices | Reproducibility and data availability; glossary |
 </details>
 
 <br>
@@ -2242,7 +2248,13 @@ Check every number (Windows PowerShell, Python 3.10 or later, run inside this fo
 py -m pip install pandas numpy scipy statsmodels matplotlib; py verification\verify_thesis_numbers.py; py thesis\source\make_figures.py
 ```
 
-Rebuild the PDF (needs a LaTeX installation with `pdflatex`):
+Rebuild the final thesis PDF (MU template; needs a LaTeX installation with `pdflatex` and `bibtex`, or upload `thesis/MU_LaTeX_project` to Overleaf):
+
+```powershell
+cd thesis\MU_LaTeX_project; pdflatex myThesis; bibtex myThesis; pdflatex myThesis; pdflatex myThesis
+```
+
+Rebuild the earlier 37-page version:
 
 ```powershell
 cd thesis\source; py make_ledger_tex.py; pdflatex main.tex; pdflatex main.tex; pdflatex main.tex
@@ -2271,9 +2283,24 @@ Re-run the architecture study itself: see [`evidence/study_A_attention_ablation/
   <img src="assets/team-dark.svg" width="100%" alt="Team: Sadi, Tasin, Chowdhury; supervisor Golam Mostofa Naeem">
 </picture>
 
+**Team and contributions**
+
+| Member | Contribution to the thesis research | Defense presentation |
+|---|---|---|
+| **Md. Rejaul Korim Sadi** (231-115-349) | Lead researcher; first author of R1, P3, R2, R3 and P5 | **Part A · Introduction**: the problem and the central claim (slides 1–3) |
+| **Toufiqur Rahman Tasin** (231-115-345) | Co-author of R1, P3, R2, R3 and P5 | **Part B · Evidence**: research design and the four main results (slides 4–8) |
+| **Dewan Fahad Chowdhury** (231-115-268) | Co-author of R2 and P5 | **Part C · Conclusion and future work**: what the results mean, limits, future work and conclusion (slides 9–12) |
+| **Golam Mostofa Naeem**, Lecturer | Supervisor; co-author of R1, R2 and R3 | |
+
+**Defense presentation** (10 minutes, 12 slides)
+- [Open the live deck in your browser](https://rejaulkorimsadi.github.io/Attention-Drivers-of-Hallucination/defense.html): press F for full screen, → for the next slide, N for speaker notes, T for the timer.
+- [`presentation/`](presentation/): the same deck as HTML and PowerPoint, a PDF backup and one PDF per presenter.
+
 **Research behind the thesis**
 - **R1.** Sadi, Tasin and Naeem. *From Architecture to Output: Testing the Structural Origins of Hallucination and the Amplifying Role of Data.* Under review, NEJLT. [arXiv:2606.07537](https://arxiv.org/abs/2606.07537). Studies A and B.
-- **R2.** Sadi, Tasin, Naeem, Chowdhury and Chowdhury. *Wrong with Confidence: Measuring Hallucination, Overconfidence and Identity-Conditioned Behaviour in Large Language Models.* Under review, PeerJ Computer Science. OSF registration [10.17605/OSF.IO/CS967](https://doi.org/10.17605/OSF.IO/CS967). Study C.
-- **The Attention Ablation Test** used to be a separate repository. It is now [Study A in this repository](evidence/study_A_attention_ablation/), and the old address points here.
+- **R2.** Sadi, Tasin, Naeem, Chowdhury and Chowdhury. *Wrong with Confidence: Measuring Hallucination, Overconfidence and Identity-Conditioned Behaviour in Large Language Models.* Under review, PeerJ Computer Science. [arXiv:2611.18728](https://arxiv.org/abs/2611.18728). OSF registration [10.17605/OSF.IO/CS967](https://doi.org/10.17605/OSF.IO/CS967). Study C.
+- **R3.** Sadi, Naeem, Tasin, Moosa, Emon, Rashid and Ahmed. *Characterising Divergence Between Heuristic and Language-Model Ratings of Mobile User Interface Quality.* Under review, PeerJ Computer Science. [arXiv:2609.05423](https://arxiv.org/abs/2609.05423). Thesis Chapter 9.
+- **P3.** Sadi and Tasin. *The Commitment Test.* Software and data: [P3-Commitment-Hallucination-Test](https://github.com/RejaulKorimSadi/P3-Commitment-Hallucination-Test). Study B.
+- **P5. The Attention Ablation Test** (Sadi, Tasin and Chowdhury) used to be a separate repository. It is now [Study A in this repository](evidence/study_A_attention_ablation/), and the old address points here.
 
 <sub>Code: MIT ([`LICENSE`](LICENSE)). Data and figures: CC BY 4.0 ([`LICENSE-DATA.md`](LICENSE-DATA.md)). Thesis text: © 2026 the authors. SimpleQA questions are from OpenAI's SimpleQA benchmark (MIT). Pythia, Mamba, Qwen and SmolLM are released by their authors under their own licences.</sub>

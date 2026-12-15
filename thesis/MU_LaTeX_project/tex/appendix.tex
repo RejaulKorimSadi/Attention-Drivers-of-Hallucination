@@ -1,0 +1,51 @@
+\documentclass{standalone}
+\usepackage{standalone}
+
+\begin{document}
+\chapter{Reproducibility and Data Availability}\label{app:A}
+Each study keeps its own materials, which are listed here rather than repeated. The thesis repository at \url{https://github.com/RejaulKorimSadi/Attention-Drivers-of-Hallucination} collects the evidence for the studies and includes a verification script that reads the released raw files, recomputes the reported figures and compares them with the values printed in the thesis. In that repository the attention ablation is called Study A, the commitment test Study B and the confidence-and-identity study Study C.
+
+The individual studies are archived as follows: R1 at \url{https://github.com/RejaulKorimSadi/From_Architecture_to_Output_R1_Empirical_Evidence} (preprint arXiv:2606.07537); P3 at \url{https://github.com/RejaulKorimSadi/P3-Commitment-Hallucination-Test} ; R2 with a preregistration filed before scoring at \url{https://osf.io/a9rvz} , the data and code archive at \url{https://doi.org/10.17605/OSF.IO/CS967} , and the label-audited analysis used here in the ancillary files of arXiv:2611.18728 (the earlier release at \url{https://doi.org/10.5281/zenodo.20677241} and the repository \url{https://github.com/Taseen06/R2} predate the label audit); R3 at \url{https://github.com/Taseen06/R3-LLM-Rating} ; and P5 within the thesis repository above. R2's preregistration is the formal one filed on OSF; the other studies fixed their hypotheses and thresholds in their repositories before scoring.
+
+\section*{Chapters 4 and 6: The Structural Account and Its Direct Tests (R1)}
+The three notebooks (self-attention, the MLE objective and the autoregressive cascade) and their output files (15 association prompts, 5 truth-falsehood pairs and 5 cascade pairs) are kept together. Each notebook writes its own results, so every reported number can be regenerated on the standard GPT-2 checkpoint.
+
+\section*{Chapter 7: The Commitment Test (P3)}
+The question pool, the model-querying harness, every raw output, both annotators' blind scoring sheets and the computed results are kept together, with a fixed seed and documentation of the three deviations from the pre-specified plan (Section 7.3).
+
+\section*{Chapter 8: Confidence Under Pressure (R2)}
+The pre-registration, the scoring rubric, the prompt taxonomy, every raw output, both annotators' independent scoring sheets, the agreement report, the label audit with every recoded row and its original label, and the analysis code that reproduces every number are released.
+
+\section*{Chapter 9: Rating Divergence (R3)}
+The retained screen identifiers and structural features, the heuristic scorer, the three model-querying pipelines under both input forms, and the analysis script that produces all result tables and figures are kept together. The RICO images are not redistributed and must be obtained from the original source.
+
+\section*{Chapter 10: The Attention Ablation Test (P5)}
+The question and context pools, the querying and scoring scripts for both probes, every raw output, the blind scoring for free recall and the run logs are released. Every model is open-weight and named by its exact checkpoint, and the whole study runs on a single consumer GPU.
+
+\section*{Verification}
+Every number reported in Chapters 6 to 10 was checked against its underlying result file or source manuscript before inclusion. Where a manuscript and its data disagreed, the data file was treated as correct.
+
+\chapter{Glossary}\label{app:B}
+{\small\setlength{\LTpre}{2pt}\setlength{\aboverulesep}{0pt}\setlength{\belowrulesep}{0pt}\renewcommand{\arraystretch}{1.3}\rowcolors{1}{muRow}{white}\arrayrulecolor{muHead}
+\begin{longtable}{@{\hspace{5pt}}P{0.25\linewidth}P{0.66\linewidth}@{}}\toprule[1pt]
+\textbf{\textcolor{muHead}{Abstention}} & A reply in which the model declines to answer or asks for more information instead of answering. \\
+\textbf{\textcolor{muHead}{Attention head}} & One of several parallel attention operations in a layer, each with its own learned weights. \\
+\textbf{\textcolor{muHead}{Autoregressive decoding}} & Writing an answer one token at a time, each token chosen using the tokens before it. \\
+\textbf{\textcolor{muHead}{Cohen's kappa}} & A measure of agreement between two raters that corrects for agreement expected by chance; 1 is perfect, 0 is chance level. \\
+\textbf{\textcolor{muHead}{Context window}} & The maximum number of tokens a model can read at once. \\
+\textbf{\textcolor{muHead}{Embedding}} & The vector of numbers that represents a token inside the model. \\
+\textbf{\textcolor{muHead}{Exposure bias}} & The mismatch between training, where the model sees correct earlier text, and generation, where it sees its own earlier output. \\
+\textbf{\textcolor{muHead}{Hedge}} & Wording that signals doubt, such as ``I think'' or ``I am not certain.'' \\
+\textbf{\textcolor{muHead}{Logit}} & The raw score the model gives each possible next token before it is turned into a probability. \\
+\textbf{\textcolor{muHead}{McNemar test}} & A test for paired yes/no data that compares the items that changed in one direction with those that changed in the other. \\
+\textbf{\textcolor{muHead}{Mixed-effects model}} & A regression that allows each question and each model its own baseline, so effects are measured within questions and models. \\
+\textbf{\textcolor{muHead}{Odds ratio}} & How much the odds of an outcome change between two conditions; 1 means no change. \\
+\textbf{\textcolor{muHead}{Open-weight model}} & A model whose trained weights are publicly released. \\
+\textbf{\textcolor{muHead}{Pre-registration}} & Writing down hypotheses and analysis plans before seeing the results. \\
+\textbf{\textcolor{muHead}{Residual stream}} & The running vector at each position that every layer reads from and adds to. \\
+\textbf{\textcolor{muHead}{Softmax}} & A function that turns a list of scores into probabilities that sum to one. \\
+\textbf{\textcolor{muHead}{State-space model}} & A sequence model that carries a hidden state forward token by token instead of using attention. \\
+\textbf{\textcolor{muHead}{Temperature}} & A setting that makes the next-token distribution sharper (below 1) or flatter (above 1); temperature 0 picks the most likely token. \\
+\textbf{\textcolor{muHead}{Token}} & A piece of text, such as a word or part of a word, from the model's fixed vocabulary. \\
+\bottomrule[1pt]\end{longtable}\arrayrulecolor{black}}
+\end{document}

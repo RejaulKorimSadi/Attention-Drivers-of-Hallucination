@@ -1,6 +1,6 @@
 <div align="center">
 
-<sub><a href="../../">MRI of a Mad Machine</a> › <a href="../../#09-inside-this-repository">evidence</a> › <b>Study A · The Attention Ablation Test</b></sub>
+<sub><a href="../../">Attention as a Structural Driver of Hallucination</a> › <a href="../../#09-inside-this-repository">evidence</a> › <b>Study A · The Attention Ablation Test</b></sub>
 
 
 <picture>
@@ -15,9 +15,9 @@
 <a href="#03-results"><img alt="free recall" src="https://img.shields.io/badge/FREE_RECALL-3_vs_3_·_p_%3D_1.000-6FE3D3?style=for-the-badge&labelColor=0E131A"></a>
 <a href="#02-design"><img alt="models" src="https://img.shields.io/badge/MODELS-14_·_ONE_8_GB_GPU-F2B460?style=for-the-badge&labelColor=0E131A"></a>
 <a href="../../LICENSE-DATA.md"><img alt="license" src="https://img.shields.io/badge/CODE-MIT_·_DATA_CC_BY_4.0-7AA7FF?style=for-the-badge&labelColor=0E131A"></a>
-<a href="https://rejaulkorimsadi.github.io/MRI-of-a-Mad-Machine/study-a.html"><img alt="Website" src="https://img.shields.io/badge/WEBSITE-3D_VIEW-ECF0F3?style=for-the-badge&labelColor=0E131A"></a>
+<a href="https://rejaulkorimsadi.github.io/Attention-Drivers-of-Hallucination/study-a.html"><img alt="Website" src="https://img.shields.io/badge/WEBSITE-3D_VIEW-ECF0F3?style=for-the-badge&labelColor=0E131A"></a>
 
-<sub>Study A of the B.Sc. thesis <a href="../../"><b><i>MRI of a Mad Machine: The Structural Origins of Hallucination</i></b></a> · Department of CSE, Metropolitan University, Sylhet</sub>
+<sub>Study A of the B.Sc. thesis <a href="../../"><b><i>Attention Mechanisms as Structural Drivers of Hallucination in Large Language Models</i></b></a> · Department of CSE, Metropolitan University, Sylhet</sub>
 
 <sub><a href="#01-the-question">Question</a> · <a href="#02-design">Design</a> · <a href="#03-results">Results</a> · <a href="#04-what-it-means">Meaning</a> · <a href="#05-reproduce">Reproduce</a> · <a href="#06-files">Files</a> · <a href="#07-cite">Cite</a></sub>
 
@@ -1166,12 +1166,12 @@ The **"Cite this repository"** button in the sidebar cites the whole thesis. To 
   title  = {The Attention Ablation Test},
   author = {Sadi, Md. Rejaul Korim and Tasin, Toufiqur Rahman and Chowdhury, Dewan Fahad},
   year   = {2026},
-  howpublished = {\url{https://github.com/RejaulKorimSadi/MRI-of-a-Mad-Machine/tree/main/evidence/study_A_attention_ablation}},
-  note   = {Study A of the B.Sc. thesis "MRI of a Mad Machine: The Structural Origins of Hallucination", Metropolitan University, Sylhet}
+  howpublished = {\url{https://github.com/RejaulKorimSadi/Attention-Drivers-of-Hallucination/tree/main/evidence/study_A_attention_ablation}},
+  note   = {Study A of the B.Sc. thesis "Attention Mechanisms as Structural Drivers of Hallucination in Large Language Models", Metropolitan University, Sylhet}
 }
 ```
 
-The full thesis, with Studies B and C, is one level up: [MRI of a Mad Machine](../../). The experiment is also reported in **R1**: Sadi, Tasin and Naeem, *From Architecture to Output: Testing the Structural Origins of Hallucination and the Amplifying Role of Data*, under review at NEJLT, [arXiv:2606.07537](https://arxiv.org/abs/2606.07537).
+The full thesis, with Studies B and C, is one level up: [Attention as a Structural Driver of Hallucination](../../). The experiment is also reported in **R1**: Sadi, Tasin and Naeem, *From Architecture to Output: Testing the Structural Origins of Hallucination and the Amplifying Role of Data*, under review at NEJLT, [arXiv:2606.07537](https://arxiv.org/abs/2606.07537).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/footer-dark.svg">
@@ -1181,6 +1181,6 @@ The full thesis, with Studies B and C, is one level up: [MRI of a Mad Machine](.
 
 <div align="center">
 
-<sub><b>Study A · The Attention Ablation Test</b> · <a href="../study_B_commitment_repair/">Study B · Commitment repair</a> · <a href="../study_C_confidence_and_identity/">Study C · Confidence and identity</a> · <a href="../../verification/">Verification</a> · <a href="../../thesis/MRI_of_a_Mad_Machine_Thesis.pdf">Thesis PDF</a></sub>
+<sub><b>Study A · The Attention Ablation Test</b> · <a href="../study_B_commitment_repair/">Study B · Commitment repair</a> · <a href="../study_C_confidence_and_identity/">Study C · Confidence and identity</a> · <a href="../../verification/">Verification</a> · <a href="../../thesis/Attention_Hallucination_Thesis.pdf">Thesis PDF</a></sub>
 
 </div>

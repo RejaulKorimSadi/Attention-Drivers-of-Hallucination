@@ -18,7 +18,7 @@ def ab_hero(P, mode):
     W, H = 1200, 560
     b = [frame(W, H, P, 20), corners(W, H, P)]
     b.append(f'<radialGradient id="hal" cx="880" cy="300" r="320" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="{P["teal"]}" stop-opacity="{float(P["glow"])*.26:.2f}"/><stop offset="1" stop-color="{P["teal"]}" stop-opacity="0"/></radialGradient><circle cx="880" cy="300" r="320" fill="url(#hal)"/>')
-    b.append(f'<text x="44" y="50" class="m mut" font-size="11" letter-spacing="2.2">STUDY A OF THE THESIS · MRI OF A MAD MACHINE</text>')
+    b.append(f'<text x="44" y="50" class="m mut" font-size="11" letter-spacing="2.2">STUDY A OF THE THESIS · ATTENTION AS A STRUCTURAL DRIVER</text>')
     b.append(f'<circle cx="{W-176}" cy="46" r="4" class="rd blink"/><text x="{W-164}" y="50" class="m mut" font-size="11" letter-spacing="2.2">14 MODELS · 8 GB</text>')
     b.append(f'<text x="62" y="124" class="m rd rise" font-size="13" letter-spacing="3" style="animation-delay:.1s">ARCHITECTURE ABLATION · HALLUCINATION</text>')
     b.append(f'<text x="58" y="200" class="d ink rise" font-size="68" font-weight="600" letter-spacing="-1.4" style="animation-delay:.25s">The Attention</text>')

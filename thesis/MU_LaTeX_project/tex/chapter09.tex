@@ -1,0 +1,47 @@
+\documentclass{standalone}
+\usepackage{standalone}
+
+\begin{document}
+\chapter{Study III: The Model as Judge}\label{ch:9}
+The previous chapters looked at models generating answers. This chapter asks a different question: what happens when a model scores something, here the quality of a mobile app screen, against a standard that already exists?
+
+\section{Motivation}
+Interfaces are built faster than people can review them, so automatic scoring is attractive. Rule-based heuristics are transparent but capture only what their authors wrote into them, and human annotation catches more but does not scale. Language models are the newest candidate. Before they are given this job, a basic question needs an answer: when a model rates a screen that a heuristic also rates, how do the two scores relate? Neither rater was checked against human judgments, so this is a comparison of two automatic systems, not a verdict on which one is right.
+
+\section{Method}
+We drew 15,000 screens from RICO~\cite{deka2017} using six filters: valid JSON, a minimum number of visible elements, at least one clickable element, non-zero layout bounds, intact images and no exact duplicates. Each screen was scored from 1 to 5 on usability, layout quality and visual complexity by a heuristic based on the literature and by three open-weight models (Gemma 3 27B, Gemma 4 31B and Qwen3-VL-235B), each under two input forms: a structured JSON description of the screen's elements, and a screenshot. With 15,000 screens, three models, two input forms and three dimensions, this gives 270,000 ratings. We measured agreement with linearly weighted Cohen's kappa and bootstrap intervals, a kappa corrected for a constant offset, the intraclass correlation coefficient, Bland-Altman limits, a chance baseline for the tolerance-band rule, and Holm-corrected correlations with structural features of the screens.
+
+\section{Results}
+\subsection{Raw and Offset-Corrected Agreement}
+Raw kappa was below 0.15 in seventeen of the eighteen model, input and dimension cells. Taken at face value, this would mean almost no relationship between the two raters. Two further results change that reading. Bootstrap intervals excluded zero in fifteen of the eighteen cells, and with 15,000 screens per cell a small effect is not the same as no effect. More importantly, removing each cell's constant offset roughly doubled the mean kappa, from 0.033 to 0.072, and lifted five cells above 0.15. Kappa penalises a consistent shift as heavily as random noise, so much of the apparent disagreement is a systematic, correctable shift rather than an absence of relationship.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{./img/fig8_judge}
+\caption[Agreement and structure tracking of model raters in Study III]{(a) Raw agreement with the heuristic is near zero in almost every one of the 18 cells, but removing each cell's constant offset roughly doubles the mean (0.033 to 0.072), so much of the disagreement is a correctable bias. (b) The models track real screen structure, but much more weakly than the purpose-built scorer (mean $|\rho|$ 0.048 to 0.300 against 0.674).}
+\label{fig:judge}
+\end{figure}
+\subsection{The Tolerance-Band Rule Carries Little Information}
+The share of ratings within one scale point of each other ranged from 43.0\% to 99.5\% across cells, which suggests strong agreement in several of them. Compared with what independent ratings would produce by chance on the same scale, however, the excess over chance ranged from $-$2.7 to +4.0 percentage points and was negative in six of the eighteen cells. On a five-point scale this widely used rule says almost nothing unless it is reported next to its chance baseline.
+
+\subsection{Models Score Usability Lower}
+In every model and input pairing, the models' usability scores were lower than the heuristic's, by 0.19 to 1.40 scale points, and by more than a full point in four of the six pairings. The direction held for both model families and both input forms. This design cannot explain the gap, and we do not attempt to.
+
+\subsection{Models Track Real Structure, but Weakly}
+The heuristic tracks the quantities it is built from closely, with Spearman's $\rho$ = +0.94 between element count and visual complexity and $-$0.73 between clickable-element count and usability. Model correlations are weaker but not zero: the strongest reached +0.43, and thirty-five of thirty-six remained significant after Holm correction. The two model families differed by input form. For the Gemma models, structured input produced stronger tracking than screenshots, as expected if the structured description is being used; for Qwen3-VL the order was reversed. Averaging across this difference, as an earlier version of the analysis did, overstates how far the model scores are separated from structure.
+
+\subsection{Correlation Created by the Method}
+All three ratings for a screen come from a single generated response in a fixed order, so they cannot be independent. The correlation between a model's usability and layout scores reached 0.97 for Qwen3-VL on structured input, higher than the heuristic's 0.74. The eighteen cells therefore rest on six independent generations rather than eighteen independent measurements. We report all eighteen for transparency but treat six as the real count of independent evidence.
+
+\subsection{Different Scores for the Same Screen}
+A model's score for a screen's structured description and its score for the screenshot of the same screen correlated at only $r = 0.004$ to 0.183 across the nine model and dimension pairs. The two input forms produce largely different scores for the same interface. Whether this means the models respond to surface form rather than to the interface itself cannot be settled here, because the study did not include a repeat-scoring control within each input form.
+
+\section{Contribution to the Argument}
+When a model moves from answering to judging, a similar pattern appears in a new form. Raw disagreement looks almost total, yet much of it is a systematic and describable bias rather than randomness. This mirrors the distinction drawn throughout the thesis, between a model that is wrong and a model that is wrong in a structured way. The models pick up real structure, but weakly, and how well they do so depends on the input form in a way that differs between model families. Judging also introduces a problem that generation does not: asking for several scores in one response creates correlation between them that the underlying qualities do not justify. This chapter does not decide which rater is closer to human judgment; that question is left open on purpose.
+
+\textbf{Reading through attention.} The correlation between scores given in one response has a simple structural reading: each score is written with the earlier scores already in the context, and attention lets them shape the next one. We did not test this reading; scoring each dimension in a separate request would.
+
+\begin{keybox}
+Across 270,000 ratings, models used as judges of mobile screens differed from the rule-based scorer mostly by a constant, correctable offset, and they tracked real screen structure only weakly (mean $|\rho|$ 0.048 to 0.300 against 0.674 for the purpose-built scorer).
+\end{keybox}
+\end{document}

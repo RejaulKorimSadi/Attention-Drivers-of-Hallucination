@@ -18,24 +18,24 @@ def hero(P, mode):
     W, H = 1200, 600
     b = [frame(W, H, P, 20), corners(W, H, P)]
     # ---------------- left column ----------------
-    b.append(f'<text x="44" y="50" class="m mut" font-size="11" letter-spacing="2.2">MRI · SUBJECT: LANGUAGE MODEL · SEQUENCE: COMPONENT ABLATION</text>')
+    b.append(f'<text x="44" y="50" class="m mut" font-size="11" letter-spacing="2.2">SUBJECT: LANGUAGE MODEL · SEQUENCE: COMPONENT ABLATION</text>')
     b.append(f'<circle cx="{W-152}" cy="46" r="4" class="rd blink"/><text x="{W-140}" y="50" class="m mut" font-size="11" letter-spacing="2.2">LIVE SCAN</text>')
     b.append(f'<text x="62" y="126" class="m tl rise" font-size="13" letter-spacing="3" style="animation-delay:.1s">B.SC. THESIS · CSE · METROPOLITAN UNIVERSITY, SYLHET</text>')
-    b.append(f'<text x="58" y="206" class="d ink rise" font-size="74" font-weight="600" letter-spacing="-1.6" style="animation-delay:.25s">MRI of a</text>')
-    b.append(f'<text x="58" y="290" class="d ink rise" font-size="74" font-weight="600" letter-spacing="-1.6" style="animation-delay:.4s">Mad Machine<tspan class="rd">.</tspan></text>')
-    q = 'The Structural Origins of Hallucination'
-    qw = width(q, 'Disp', 26, 400, 'italic') + 12
-    b.append(f'<clipPath id="qc"><rect x="58" y="304" width="{qw if STATIC else 0:.0f}" height="46">'
+    b.append(f'<text x="58" y="196" class="d ink rise" font-size="48" font-weight="600" letter-spacing="-1" style="animation-delay:.25s">Attention Mechanisms</text>')
+    b.append(f'<text x="58" y="254" class="d ink rise" font-size="48" font-weight="600" letter-spacing="-1" style="animation-delay:.4s">as Structural Drivers<tspan class="rd">.</tspan></text>')
+    q = 'of Hallucination in Large Language Models'
+    qw = width(q, 'Disp', 24, 400, 'italic') * 1.08 + 24
+    b.append(f'<clipPath id="qc"><rect x="58" y="268" width="{qw if STATIC else 0:.0f}" height="46">'
              + ('' if STATIC else f'<animate attributeName="width" from="0" to="{qw:.0f}" begin=".9s" dur="2.2s" fill="freeze" calcMode="spline" keySplines=".4 0 .2 1" keyTimes="0;1"/>')
-             + f'</rect></clipPath><g clip-path="url(#qc)"><text x="60" y="336" class="d ink" font-size="26" font-style="italic">{e(q)}</text></g>'
-             + ('' if STATIC else f'<rect x="60" y="316" width="2" height="27" class="tl"><animate attributeName="x" from="60" to="{60+qw:.0f}" begin=".9s" dur="2.2s" fill="freeze" calcMode="spline" keySplines=".4 0 .2 1" keyTimes="0;1"/><animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite"/></rect>'))
+             + f'</rect></clipPath><g clip-path="url(#qc)"><text x="60" y="300" class="d ink" font-size="24" font-style="italic">{e(q)}</text></g>'
+             + ('' if STATIC else f'<rect x="60" y="280" width="2" height="27" class="tl"><animate attributeName="x" from="60" to="{60+qw:.0f}" begin=".9s" dur="2.2s" fill="freeze" calcMode="spline" keySplines=".4 0 .2 1" keyTimes="0;1"/><animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite"/></rect>'))
     for i, ln in enumerate(['Which part of a language model turns a defect', 'into a confident error? Three controlled studies',
                             'scan it, one component at a time.']):
         b.append(f'<text x="62" y="{388+i*25}" class="s mut rise" font-size="17" style="animation-delay:{.7+i*.12:.2f}s">{e(ln)}</text>')
     chip_row(b, P, 62, 468, [('21 MODELS', P['teal']), ('132/132 RE-VERIFIED', P['amber']), ('OPEN DATA', P['red'])])
     b.append(f'<path d="M62 540H{W-62}" stroke="{P["line"]}"/>')
     b.append(f'<text x="62" y="566" class="m fnt" font-size="11" letter-spacing="1.4">SADI · TASIN · CHOWDHURY — SUPERVISOR: GOLAM MOSTOFA NAEEM, LECTURER</text>')
-    b.append(f'<text x="{W-62}" y="566" class="m fnt" font-size="11" letter-spacing="1.4" text-anchor="end">NOVEMBER 2026</text>')
+    b.append(f'<text x="{W-62}" y="566" class="m fnt" font-size="11" letter-spacing="1.4" text-anchor="end">DECEMBER 2026</text>')
 
     # ---------------- the machine (right) ----------------
     g = []
@@ -134,7 +134,7 @@ def hero(P, mode):
              + ''.join(f'<rect x="{82+i*14}" y="31" width="9" height="12" rx="1.5" fill="none" stroke="{P["faint"]}"/>' for i in range(6))
              + f'<rect x="82" y="31" width="9" height="12" rx="1.5" fill="{P["red"]}" class="blink"/></g>')
     return svg(W, H, ''.join(b) + ''.join(g), P, defs=f'<style>{css_tok}</style>',
-               title='MRI of a Mad Machine: The Structural Origins of Hallucination')
+               title='Attention Mechanisms as Structural Drivers of Hallucination in Large Language Models')
 
 
 if __name__ == '__main__':

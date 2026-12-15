@@ -1,0 +1,24 @@
+%% thesisExtras.sty -- additions to the MU template for this thesis
+\NeedsTeXFormat{LaTeX2e}\ProvidesPackage{thesisExtras}
+\usepackage{graphicx,booktabs,tabularx,longtable}
+\usepackage[most]{tcolorbox}
+\usepackage{enumitem}
+\setlist{itemsep=2pt,topsep=4pt}
+\renewcommand{\labelitemi}{\textcolor{muHead}{$\bullet$}}
+\definecolor{muHead}{HTML}{1F4E79}
+\definecolor{muRow}{HTML}{EAF1F8}
+\definecolor{muRule}{HTML}{9DB7D5}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\captionsetup{font=small,labelfont={bf,color=muHead},labelsep=period}
+\captionsetup[figure]{skip=6pt}
+\newcommand{\thead}[1]{\textcolor{white}{\textbf{#1}}}
+\newtcolorbox{keybox}{enhanced,breakable,colback=muRow,colframe=muHead,boxrule=0.8pt,arc=2pt,
+  left=8pt,right=8pt,top=5pt,bottom=5pt,fonttitle=\bfseries\small,title={Key result of this chapter},before upper={\setstretch{1.2}}}
+\setcounter{tocdepth}{2}
+\renewcommand{\contentsname}{Table of Contents}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Attention Mechanisms as Structural Drivers of Hallucination in Large Language Models},
+ pdfauthor={Md. Rejaul Korim Sadi, Toufiqur Rahman Tasin, Dewan Fahad Chowdhury},
+ pdfsubject={B.Sc. thesis, Department of CSE, Metropolitan University, Sylhet}}
+\urlstyle{same}

@@ -1,0 +1,31 @@
+\documentclass{standalone}
+\usepackage{standalone}
+
+\begin{document}
+\chapter{Conclusion}\label{ch:12}
+\section{Summary of the Work}
+This thesis explained how a large language model works and argued that attention is a structural driver of hallucination, with the training objective and one-way decoding shaping what it does. It showed all three mechanisms failing in small direct tests on GPT-2. Its most direct test, a comparison of five matched pairs of attention and state-space models, found no difference in free recall and a large one under competing context, even for facts both models knew. Three further studies showed how context steers the answers of current models: a commitment experiment that found a large effect with an unclear mechanism behind it; a five-model study of 5,620 responses on how wording, rarity and identity change behaviour, in which three of four predictions held and one failed; and a study of 270,000 ratings by models acting as judges, which found structured bias where raw agreement looked absent. Every failed prediction is reported as a failure.
+
+\section{Practical Implications}
+Several practical points follow from the results.
+
+\begin{itemize}
+\item An ambiguous prompt should be expected to raise the chance of a factual error considerably compared with a clear one.
+\item A request for clarification should be scored as its own outcome rather than as an error, and labels should be checked against the rubric as well as for agreement.
+\item Hedging is a poor signal of correctness: three in four wrong answers carried no hedge, and two in five unhedged answers were wrong.
+\item When a model is used to rate or judge, disagreement with a standard should be split into a constant offset and the rest before it is read as no relationship, and several judgments collected in one response should be checked for correlation created by the request itself.
+\item Any context given to a model should be treated as something it will usually follow. The attention models in Chapter 10 repeated a false planted fact on 95\% or more of the long-context conflict items, so the grounding mechanism contains no truth check, and a retrieval-augmented system is only as reliable as what it retrieves.
+\end{itemize}
+\section{Future Work}
+\begin{itemize}
+\item Measure how often two or three mechanisms act together on the same error, which is the most important open question the account leaves.
+\item Repeat the commitment control with a larger paired sample, to tell a true null for H3 from an underpowered one.
+\item Extend the attention comparison from a closed, automatically scored probe to open-ended generation with human-scored error types, and include more non-attention architectures, including hybrids that mix attention and state-space layers.
+\item Add human ratings to Study III, so that divergence from the heuristic can be split into divergence toward and away from human judgment, and add a repeat-scoring control within each input form.
+\item Extend the identity measurements of Study II to more identities, more languages and newer models, to see whether the effects hold as post-training methods change.
+\item Test the parts described in Chapter 2 but not studied here, such as tokenization of rare names and position effects in long contexts.
+\end{itemize}
+\section{Closing Remarks}
+None of this shows that language models are unreliable in some vague, general way; that was already known. What it shows is that their unreliability has a structure. It runs above all through how the model attends, shaped by how it is trained and how it decodes. It concentrates around ambiguous prompts and rare knowledge, it persists once an early token commits the answer to a direction, it appears as structured bias when the model judges, and it runs through the attention mechanism when a context conflicts with what the model knows. A structure like this can be studied, tested and designed around, which is more useful than knowing only that these systems sometimes get things wrong.
+
+\end{document}

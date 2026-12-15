@@ -1,0 +1,33 @@
+\documentclass{standalone}
+\usepackage{standalone}
+
+\begin{document}
+\chapter{First Tests of Attention and the Supporting Mechanisms on GPT-2}\label{ch:6}
+Chapter 4 made an argument. This chapter gives a first check of it. Each mechanism predicts a specific kind of failure, and each prediction can be checked with controlled prompts. We ran all three checks on GPT-2~\cite{radford2019}, using the smallest released version (about 124 million parameters) and greedy decoding. GPT-2 is small enough to probe cheaply and standard enough that the results do not depend on an unusual system. The aim was not to measure a modern error rate but to see whether each mechanism behaves as the structure predicts. These are demonstrations with very few prompts, and we treat them that way.
+
+\section{Attention: Association Misfires and Positional Bias}
+We wrote fifteen prompts in which a strong association competes with the correct continuation. The model failed to give the correct answer on 13 of them (86.7\%) and produced a fluent continuation instead. In some cases the pull of an association is easy to see: ``Python programming language was created by'' returned ``the late Paul Graham,'' the name of a well-known programmer, instead of Guido van Rossum. In others the continuation was simply off-topic, as when ``Sylhet is famous for its'' did not mention tea gardens. Only two prompts (the theory of relativity and insulin) were completed correctly.
+
+The attention weights in the prompt ``Albert Einstein was born in'' show the pattern described in Section 4.2. The first token receives a large share of attention, the attention-sink effect described by Xiao et al.~\cite{xiao2024}; ``Einstein'' attends strongly back to ``Albert''; and ``born in,'' the tokens that decide what kind of answer is needed, receive comparatively little attention. With only fifteen prompts and one heat map, this is an illustration of the mechanism, not a measurement of how often it occurs.
+
+\section{The Objective: The Common Falsehood Wins}
+We took five pairs, each joining a well-known falsehood with its correction, and compared the model's average log-probability per token for the two sentences. In three of the five pairs the model scored the falsehood higher. The clearest cases are the familiar ones: ``we only use 10 percent of our brains'' scored higher than its correction by 0.56, and ``lightning never strikes the same place twice'' by 0.93. For goldfish memory the falsehood won by only 0.04. In the other two pairs the model preferred the truth, narrowly for the Great Wall of China (0.03) and clearly for Napoleon's height (0.48). The objective does not aim for truth and sometimes miss; it is indifferent to truth and sometimes lands on it.
+
+\section{Decoding: One Wrong Token Changes What Follows}
+We ran five cascade tests. Each gave the model two prefixes that differed in a single fact and let it continue. In four of the five, the changed fact redirected the continuation. ``The capital of France is Paris, which'' went on about the Louvre, while ``The capital of France is Berlin, which'' continued just as fluently into a claim about German Jewish communities, an elaboration of a false premise that the model never questions. In the fifth pair (water boiling at 100 or at 20 degrees Celsius), both prefixes produced the same continuation. One caution applies: GPT-2 small also makes errors after the correct prefix, for example claiming that penicillin treated tuberculosis in the nineteenth century. The test measures whether a changed fact redirects what follows, not whether the rest of the answer is true.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{./img/fig2_mech_evidence}
+\caption[Direct tests of the three mechanisms on GPT-2]{Each mechanism fails as predicted in direct tests on GPT-2: the model misses the correct answer on most association prompts, prefers the common falsehood in three of five pairs, and lets a single changed fact redirect the continuation in four of five cases.}
+\label{fig:evidence}
+\end{figure}
+\section{Scope of These Results}
+Each design decision produced its predicted failure in a small, controlled setting. This shows that the failures exist. It does not show how often each mechanism acts in a large deployed model, or how often two or three act together on the same error. Probes this small cannot answer those questions, and the rest of the thesis takes two of the mechanisms into larger tests.
+
+An obvious objection is that GPT-2 is small and old. These demonstrations do not estimate how often a modern model fails. They show that each mechanism follows from the transformer design: association-based attention, an objective with no truth term, and decoding that cannot be undone. All three are still present in much larger models (Chapter 2), because none of them depends on size. Size sharpens the statistics the mechanisms run on, but it does not add a truth check. We also test this rather than assume it: Chapters 7 and 8 test recent models from several developers, Chapter 10 tests matched open model families up to 2.8 billion parameters, and all of them show the input-driven behaviour these mechanisms predict.
+
+\begin{keybox}
+On GPT-2, each mechanism fails as predicted: the model misses the correct answer on most association prompts, prefers the common falsehood in three of five truth-falsehood pairs, and lets a single changed fact redirect the continuation in four of five cases.
+\end{keybox}
+\end{document}

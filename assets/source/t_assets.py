@@ -393,18 +393,20 @@ def team(P, mode):
     b = [frame(W, H, P, 18), corners(W, H, P)]
     ppl = [('Md. Rejaul Korim Sadi', 'ID 231-115-349', P['teal']), ('Toufiqur Rahman Tasin', 'ID 231-115-345', P['amber']),
            ('Dewan Fahad Chowdhury', 'ID 231-115-268', P['red'])]
-    for i, (n, idn, col) in enumerate(ppl):
+    roles = ['PART A · INTRODUCTION', 'PART B · STUDIES AND EVIDENCE', 'PART C · CONCLUSION, FUTURE']
+    for i, ((n, idn, col), role) in enumerate(zip(ppl, roles)):
         x = 40 + i * 290
         b.append(f'<g class="rise" style="animation-delay:{.1+i*.15:.2f}s"><circle cx="{x+22}" cy="72" r="22" fill="{col}" fill-opacity=".12" stroke="{col}"/>'
                  f'<text x="{x+22}" y="78" class="d" font-size="18" font-weight="600" text-anchor="middle" fill="{col}">{n.split()[-1][0] if i else "S"}</text>'
                  f'<text x="{x+56}" y="68" class="s ink" font-size="15.5" font-weight="600">{e(n)}</text>'
-                 f'<text x="{x+56}" y="88" class="m mut" font-size="11.5">{idn}</text></g>')
+                 f'<text x="{x+56}" y="88" class="m mut" font-size="11.5">{idn}</text>'
+                 f'<text x="{x+56}" y="110" class="m" font-size="10.5" letter-spacing="1.2" fill="{col}">{role}</text></g>')
     b.append(f'<g class="rise" style="animation-delay:.6s"><text x="910" y="64" class="m fnt" font-size="10.5" letter-spacing="1.4">SUPERVISOR</text>'
              f'<text x="910" y="86" class="s ink" font-size="15.5" font-weight="600">Golam Mostofa Naeem</text>'
              f'<text x="910" y="104" class="s mut" font-size="12.5">Lecturer, Department of CSE</text></g>')
     b.append(f'<path d="M40 136H{W-40}" stroke="{P["line"]}"/>')
     b.append(f'<text x="40" y="172" class="d ink" font-size="20" font-weight="600">Department of Computer Science and Engineering · Metropolitan University, Sylhet</text>')
-    b.append(f'<text x="40" y="206" class="m fnt" font-size="11" letter-spacing="1.4">DATA CC BY 4.0 · CODE MIT · B.SC. THESIS · NOVEMBER 2026</text>')
+    b.append(f'<text x="40" y="206" class="m fnt" font-size="11" letter-spacing="1.4">DATA CC BY 4.0 · CODE MIT · B.SC. THESIS · DECEMBER 2026</text>')
     b.append(f'<text x="{W-40}" y="206" class="m rd" font-size="11" letter-spacing="1.4" text-anchor="end">FLUENT IS NOT THE SAME AS TRUE.</text>')
     return svg(W, H, ''.join(b), P, title='Team')
 
@@ -414,7 +416,7 @@ def atlas(P, mode):
     W, H = 1200, 566
     b = [frame(W, H, P, 18), corners(W, H, P)]
     rows = [
-        ('thesis/', 'The thesis: 37-page PDF and its LaTeX source', '37 pages', P['red']),
+        ('thesis/', 'The final thesis: PDF, LaTeX source, earlier version', '92 pages', P['red']),
         ('evidence/study_A_attention_ablation/', 'Study A · The Attention Ablation Test', '14 models', P['teal']),
         ('evidence/study_B_commitment_repair/', 'Study B · Repairing the first wrong fact', '111 answers', P['amber']),
         ('evidence/study_C_confidence_and_identity/', 'Study C · Guessing when information is missing', '5,620 responses', P['blue']),

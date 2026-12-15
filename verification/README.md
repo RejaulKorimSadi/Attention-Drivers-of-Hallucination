@@ -1,6 +1,6 @@
 <div align="center">
 
-<sub><a href="../">MRI of a Mad Machine</a> › <b>verification</b></sub>
+<sub><a href="../">Attention as a Structural Driver of Hallucination</a> › <b>verification</b></sub>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/d08-dark.svg">

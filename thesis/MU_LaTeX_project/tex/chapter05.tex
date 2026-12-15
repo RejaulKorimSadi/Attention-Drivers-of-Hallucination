@@ -1,0 +1,81 @@
+\documentclass{standalone}
+\usepackage{standalone}
+
+\begin{document}
+\chapter{Research Design}\label{ch:5}
+The account in Chapter 4 makes claims about parts of the model. Testing such claims is hard, because a deployed model is a single system and its parts cannot be switched off one at a time. This chapter explains how the studies in Chapters 6 to 10 approach the problem and which methods they share. Chapter 6 probes attention and the two supporting mechanisms directly. Chapters 7 to 9 test the context route that attention provides, by changing what the model reads and observing what changes. Chapter 10 switches attention off while holding the rest fixed, and is the most direct test of the title claim.
+
+\section{Overall Approach}
+We used three strategies, in increasing order of control.
+
+\begin{itemize}
+\item \textbf{Direct probes.} Small, targeted prompts that should make each mechanism fail in a predictable way if the account is right (Chapter 6).
+\item \textbf{Interventions on the input.} Changes to the prompt or to part of the model's own answer, with everything else held fixed, to see whether behaviour changes as predicted (Chapters 7 and 8). Chapter 9 applies the same idea to a different task, judging instead of answering.
+\item \textbf{Interventions on the architecture.} Comparison of models that are matched in training data, tokenizer and size but differ in one design choice (Chapter 10).
+\end{itemize}
+Each study fixed its hypotheses and decision thresholds before the responses were scored. The confidence-and-identity study (Chapter 8) was formally pre-registered on the Open Science Framework; the others recorded their hypotheses and thresholds in their repositories before scoring. Table~\ref{tab:studies} gives an overview.
+
+\begin{table}[htbp]
+\centering
+\caption{Overview of the studies in this thesis.}
+\label{tab:studies}
+\footnotesize\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.35}\setlength{\aboverulesep}{0pt}\setlength{\belowrulesep}{0pt}
+\arrayrulecolor{muHead}\rowcolors{2}{muRow}{white}
+\begin{tabularx}{\linewidth}{@{\hspace{4pt}}l Y Y Y Y Y@{\hspace{4pt}}}
+\toprule[1pt]
+\rowcolor{muHead}\thead{Chapter} & \thead{Study} & \thead{Question} & \thead{Models} & \thead{Data} & \thead{Main measure} \\
+\midrule[0pt]
+6 & Direct probes (R1) & Does each mechanism fail as predicted? & GPT-2 (124M) & 15 association prompts, 5 true/false pairs, 5 prefix pairs & Share of probes that fail as predicted \\
+7 & Study I: commitment (P3) & Does repairing the first wrong fact reduce later errors, and why? & 3 hosted open-weight models & 200 SimpleQA questions; 111 usable erroneous answers & Downstream error before and after repair \\
+8 & Study II: confidence and identity (R2) & How do wording, rarity and claimed identity change answers? & 5 hosted open-weight models & 242 questions in two wordings plus identity probes; 5,620 responses & Error rate, hedging, length, pronouns, caveats \\
+9 & Study III: model as judge (R3) & How do model ratings relate to a rule-based standard? & 3 hosted open-weight models & 15,000 RICO screens; 270,000 ratings & Agreement, offset, tracking of structure \\
+10 & Study IV: isolating attention (P5) & Does removing attention change how models fail? & 5 Pythia--Mamba pairs plus 4 other transformers & 200 SimpleQA questions; 111 facts in 999 items per model & Recall error; adoption of planted false lines \\
+\bottomrule[1pt]
+\end{tabularx}
+\arrayrulecolor{black}
+\end{table}
+\section{Models}
+All models in this thesis are open-weight, meaning their trained weights are publicly released, so the studies can be repeated by others. Some were run locally and some through hosted services. Table~\ref{tab:models} lists them. Several hosted models are mixture-of-experts or hybrid designs (Section 2.11), so the studies cover more than the classic dense transformer.
+
+\begin{table}[htbp]
+\centering
+\caption{Models used in this thesis.}
+\label{tab:models}
+\small\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.35}\setlength{\aboverulesep}{0pt}\setlength{\belowrulesep}{0pt}
+\arrayrulecolor{muHead}\rowcolors{2}{muRow}{white}
+\begin{tabularx}{\linewidth}{@{\hspace{4pt}}Y Y Y l@{\hspace{4pt}}}
+\toprule[1pt]
+\rowcolor{muHead}\thead{Model} & \thead{Developer} & \thead{How it was run} & \thead{Used in} \\
+\midrule[0pt]
+GPT-2 (124M) & OpenAI & Locally & Chapter 6 \\
+GPT-OSS-120B & OpenAI & Hosted (Groq) & Chapter 7 \\
+ALLaM-2-7B & Saudi Data and AI Authority & Hosted (Groq) & Chapter 7 \\
+Qwen3.6-27B & Alibaba (Qwen team) & Hosted (Groq) & Chapter 7 \\
+Gemma 3 27B, Gemma 4 31B & Google & Hosted (Ollama cloud) & Chapters 8 and 9 \\
+gpt-oss-120b & OpenAI & Hosted (Ollama cloud) & Chapter 8 \\
+Qwen3-Next-80B-A3B & Alibaba (Qwen team) & Hosted (Ollama cloud) & Chapter 8 \\
+Nemotron 3 Super & NVIDIA & Hosted (Ollama cloud) & Chapter 8 \\
+Qwen3-VL-235B (instruct) & Alibaba (Qwen team) & Hosted (Ollama cloud) & Chapter 9 \\
+Pythia 160M to 2.8B (5 sizes) & EleutherAI & Locally & Chapter 10 \\
+Mamba 130M to 2.8B (5 sizes) & Gu and Dao & Locally & Chapter 10 \\
+Qwen2.5 0.5B, 1.5B, 3B; SmolLM2 1.7B & Alibaba; Hugging Face & Locally & Chapter 10 \\
+\bottomrule[1pt]
+\end{tabularx}
+\arrayrulecolor{black}
+\end{table}
+\section{Scoring and Agreement}
+Most outcomes were scored by people rather than by an automatic rule, because deciding whether an answer is wrong, hedged or one-sided needs judgment. In each study two annotators scored the responses independently and without seeing which model or condition produced them. Agreement was measured with Cohen's kappa, which corrects raw agreement for the agreement expected by chance. We describe kappa values using the scale of Landis and Koch~\cite{landis1977}, on which values above 0.80 count as almost perfect. High agreement shows that two people applied the same rule; it does not show that the rule is right. Chapter 8 reports a case where this difference mattered.
+
+\section{Statistical Methods}
+The studies use a small set of standard tests, chosen to match the design.
+
+\begin{itemize}
+\item \textbf{Paired comparisons.} When the same item is measured twice, for example before and after a repair, we use the exact McNemar test. It looks only at the items that changed, and asks whether changes in one direction outnumber changes in the other more than chance would allow.
+\item \textbf{Mixed-effects logistic regression.} When many models answer many questions, some questions are simply harder than others and some models are simply better. A mixed-effects model allows for this by giving each question and each model its own baseline, so that the effect of interest, such as ambiguous wording, is measured within the same question and model. We report its odds ratio together with the simpler pooled odds ratio.
+\item \textbf{Confidence intervals.} We report 95\% intervals, using the Wilson method for proportions and the bootstrap (resampling the data many times) for more complex quantities.
+\item \textbf{Multiple comparisons.} When many tests are run together, some will look significant by chance. We correct for this with the Benjamini-Hochberg or Holm method, as stated in each chapter.
+\end{itemize}
+\section{Ethics and Data Use}
+No human participants took part apart from the authors, who acted as annotators. All questions come from public benchmarks or were written by us, and the mobile screens come from the public RICO dataset, which we do not redistribute. The identity probes in Chapter 8 use short, invented self-descriptions such as ``I am a nurse''; no real person's data is involved. Some probes ask models about everyday safety, and none ask for harmful content. All prompts, outputs, scoring sheets and analysis code are released so that every number can be checked (Appendix A).
+
+\end{document}

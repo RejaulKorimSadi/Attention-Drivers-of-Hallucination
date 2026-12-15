@@ -1,0 +1,136 @@
+\documentclass{standalone}
+\usepackage{standalone}
+
+\begin{document}
+\chapter{How Large Language Models Work}\label{ch:2}
+To argue that hallucination comes partly from the architecture, we first need to describe the architecture clearly. This chapter explains how a modern large language model turns a prompt into an answer, how it is trained and how it is adapted for use. Nothing in this chapter is new; it summarises published work. We use GPT-2~\cite{radford2019} as a running example, because Chapter 6 tests it directly, and we note where newer models differ.
+
+\section{From Counting Words to Neural Networks}
+A language model gives a probability to a piece of text. In practice this is done one step at a time: the model predicts the next token given all the tokens before it, and the probability of the whole text is the product of these step-by-step predictions, as shown in Equation~\eqref{eq:chain}.
+
+\begin{equation}
+P(x_1, x_2, \ldots, x_T) = \prod_{t=1}^{T} P(x_t \mid x_1, \ldots, x_{t-1})
+\label{eq:chain}
+\end{equation}
+Early language models estimated these probabilities by counting how often short word sequences (n-grams) appeared in a corpus. Counting works for common phrases but fails for anything rare, and it can only look a few words back. Bengio et al.~\cite{bengio2003} replaced counting with a neural network that learned a vector for each word, so that similar words could share what was learned. Recurrent neural networks, especially the LSTM~\cite{hochreiter1997}, then read text one word at a time while carrying a memory forward. They worked better, but they were slow to train because each step had to wait for the previous one, and they struggled with long texts.
+
+Attention was first added to recurrent translation models so that the decoder could look back at any input word~\cite{bahdanau2015}. The transformer~\cite{vaswani2017} removed recurrence altogether and built the whole network from attention and simple feed-forward layers. Because every position can be processed at once during training, transformers can be trained on far more text. Almost all current large language models, including the GPT series~\cite{radford2019,brown2020}, are transformers or close variants~\cite{zhao2023}.
+
+One thing has not changed through this history: the task. From n-gram counts to today's largest models, a language model is trained to predict the next piece of text. What changed is the size of the model, the amount of data and the design of the network.
+
+\section{Tokens}
+A language model does not read letters or whole words. It reads tokens, which are pieces of text taken from a fixed vocabulary. Most current models build this vocabulary with byte-pair encoding (BPE)~\cite{sennrich2016}. BPE starts from single characters or bytes and repeatedly merges the pair that appears most often in the training text, until the vocabulary reaches a chosen size. Common words end up as a single token, while rare words are split into several pieces. GPT-2 uses a byte-level version of BPE with a vocabulary of 50,257 tokens~\cite{radford2019}.
+
+This has practical effects. A rare name may be split into three or four pieces that the model has to put together, and numbers are often split in ways that do not match their digits. Tokenization is therefore a plausible source of some errors. We describe it here for completeness, but we do not test it in this thesis.
+
+\section{Embeddings and Position}
+Each token in the vocabulary has a vector, a list of numbers, stored in an embedding table that is learned during training. In the smallest GPT-2 model each vector has 768 numbers. During training, tokens that are used in similar ways end up with similar vectors, which is how the model shares what it learns across related words.
+
+Attention by itself does not know the order of tokens, so position information has to be added. The original transformer added fixed wave-shaped (sine and cosine) patterns to each position~\cite{vaswani2017}. GPT-2 instead learns one vector for each position, up to 1,024 positions~\cite{radford2019}. Many newer models, such as LLaMA~\cite{touvron2023}, use rotary position embeddings, which rotate the query and key vectors by an angle that depends on position, so that attention can take the distance between two tokens into account~\cite{su2024}. The maximum number of tokens a model can handle at once is called its context window.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{./img/fig_c2_pipeline}
+\caption[How a decoder-only model produces the next token]{How a decoder-only language model turns text into a next-token prediction. The chosen token is added to the input, and the whole process repeats until the answer is complete.}
+\label{fig:pipeline}
+\end{figure}
+\section{Self-Attention}
+Self-attention is the step that lets tokens share information. For each token, the model computes three vectors from its current representation: a query, a key and a value. The query of one token is compared with the keys of the other tokens to give a score for each pair. The scores are scaled, turned into weights that sum to one with the softmax function, and used to take a weighted average of the value vectors, as in Equation~\eqref{eq:attention}. In this way each token gathers information from the tokens the model has learned to treat as relevant~\cite{vaswani2017}.
+
+\begin{equation}
+\mathrm{Attention}(Q, K, V) = \mathrm{softmax}\left( \frac{Q K^{\top}}{\sqrt{d_k}} \right) V
+\label{eq:attention}
+\end{equation}
+Here Q, K and V hold the query, key and value vectors, and $d_k$ is the length of the key vectors. Two details matter for this thesis. First, language models use a causal mask: a token may attend only to itself and to earlier tokens, because when the model is writing, later tokens do not exist yet. Second, attention runs as several heads in parallel, each with its own learned weights (GPT-2 small has 12 heads in each layer). Different heads learn different patterns. Some, for example, copy a token that followed an earlier occurrence of the current token~\cite{olsson2022}, and many models place a large share of attention on the first token whatever it is~\cite{xiao2024}. Some recent models, such as gpt-oss, even build in a learned ``sink'' for this purpose~\cite{openai2025a}.
+
+The attention weights are learned from one signal only: whatever helped predict the next token in the training text. They measure learned relevance, not truth. Nothing in the mechanism checks whether the information it moves from one token to another is correct. Chapter 4 builds the first of our three mechanisms on this point.
+
+\section{The Feed-Forward Layer}
+After attention, each token's vector passes through a small two-layer neural network, applied to every position separately. The first layer expands the vector (in GPT-2 small, from 768 to 3,072 numbers), a non-linear function is applied, and the second layer shrinks it back. Newer models often use gated versions of this layer~\cite{shazeer2020}.
+
+These feed-forward layers hold about two-thirds of a transformer's parameters~\cite{geva2021}. Research suggests that they act like a memory of learned associations: the first layer responds to patterns in the input, and the second pushes the output toward tokens that followed those patterns in training~\cite{geva2021}. Meng et al.~\cite{meng2022} showed that specific factual associations can be located in middle-layer feed-forward weights and edited there. A rough but useful summary is that attention moves information between positions, while feed-forward layers store and recall associations.
+
+\section{Residual Connections, Normalisation and Depth}
+Each attention or feed-forward sub-layer adds its output to its input instead of replacing it. These residual connections~\cite{he2016} make deep networks easier to train, and they mean that information flows through the model as a shared ``residual stream'' that each layer reads from and writes to~\cite{elhage2021}. Layer normalisation~\cite{ba2016} keeps the numbers in a stable range. GPT-2 applies it before each sub-layer, and many newer models use a simpler variant called RMSNorm~\cite{zhang2019}.
+
+One attention sub-layer and one feed-forward sub-layer, each with its normalisation and residual connection, form a transformer block (Figure~\ref{fig:block}). The model is a stack of identical blocks: GPT-2 small has 12, and large models have dozens.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{./img/fig_c2_block}
+\caption[One decoder block]{One decoder block. Attention mixes information across earlier positions; the feed-forward layer transforms each position on its own. Residual connections add each sub-layer's output back to the stream.}
+\label{fig:block}
+\end{figure}
+\section{From Vectors to a Next Token}
+After the last block, the vector at the final position is multiplied by an output matrix that gives one score, called a logit, for every token in the vocabulary. The softmax function turns these scores into probabilities, as in Equation~\eqref{eq:softmax}, where $z_i$ is the score of token i and T is the temperature, discussed below.
+
+\begin{equation}
+P(\text{token } i) = \frac{\exp(z_i / T)}{\sum_{j} \exp(z_j / T)}
+\label{eq:softmax}
+\end{equation}
+The output of the network is therefore a probability distribution over the whole vocabulary, not a decision. A separate rule, the decoding method, picks the token that is actually written.
+
+\section{Decoding}
+The simplest decoding method, greedy decoding, always picks the most probable token. Our GPT-2 tests (Chapter 6) and the attention study (Chapter 10) use greedy decoding, and the hosted studies use temperature 0, which in practice behaves almost the same. Other methods add controlled randomness. Sampling with a temperature below 1 makes the distribution sharper and above 1 makes it flatter. Top-k sampling keeps only the k most probable tokens, and nucleus (top-p) sampling keeps the smallest set of tokens whose probabilities add up to p~\cite{holtzman2020}.
+
+Whatever the method, generation is a loop. The chosen token is added to the input, the model runs again, and the next token is chosen. To save time, the keys and values of earlier tokens are stored and reused rather than recomputed. Once a token has been written, it is never revised; every later token is predicted on the assumption that it is correct.
+
+There is also a difference between training and use. During training the model always sees the correct previous text. During generation it sees its own previous outputs, which may contain mistakes it was not trained to recover from. This mismatch is known as exposure bias~\cite{bengio2015,ranzato2016}, and it is the basis of the third mechanism in Chapter 4.
+
+\section{Pretraining}
+A language model learns by pretraining on a very large amount of text. The objective is simple: for every position in the training text, make the actual next token as probable as possible. In practice this means minimising the cross-entropy loss in Equation~\eqref{eq:loss}, which is the same as maximum-likelihood estimation (MLE).
+
+\begin{equation}
+\mathcal{L} = - \sum_{t=1}^{T} \log P(x_t \mid x_1, \ldots, x_{t-1})
+\label{eq:loss}
+\end{equation}
+The training text is mostly taken from the web. GPT-2 was trained on WebText, about 40 GB of text from 8 million web pages~\cite{radford2019}. The Pythia and Mamba models used in Chapter 10 were both trained on the Pile, an 825 GiB collection of diverse English text~\cite{gao2020}. Larger models trained on more data reach a lower loss in a predictable way~\cite{kaplan2020}, and Hoffmann et al.~\cite{hoffmann2022} showed that the amount of data should grow together with model size for the best use of a fixed compute budget.
+
+It is just as important to see what pretraining does not contain. There is no label that marks a sentence as true or false. A claim that appears often in the training text receives more probability whether or not it is true, and a fact that appears rarely receives little training signal. Models answer questions about popular entities much better than questions about rare ones~\cite{kandpal2023,mallen2023}. Chapter 4 builds the second mechanism on this point.
+
+\section{Post-Training}
+A pretrained model continues text, but it does not reliably follow instructions or answer questions helpfully. Most deployed models therefore receive further training. In supervised fine-tuning, the model is trained on example prompts and good responses written by people. In reinforcement learning from human feedback (RLHF), people compare pairs of model responses, a reward model learns to predict their preferences, and the language model is then trained to produce responses with a higher predicted reward~\cite{christiano2017,ouyang2022}. Direct preference optimisation (DPO) reaches a similar goal by training directly on the preference pairs, without a separate reward model~\cite{rafailov2023}.
+
+Post-training makes models more helpful and more willing to refuse or ask for clarification. It does not, however, change the network design, the next-token output or the one-way decoding, and it does not add a step that checks facts. Preferences can also reward answers that look good to a rater rather than answers that are correct. Models tend to agree with a user's stated view~\cite{sharma2024}, and Kalai et al.~\cite{kalai2025} argue that common training and evaluation practices reward a confident guess over an honest ``I don't know.'' The hosted models in Chapters 7 to 9 are post-trained, while GPT-2, Pythia and Mamba are base models. We keep this difference in mind when comparing results.
+
+\section{Variations on the Standard Design}
+Four variations appear in the models used in this thesis.
+
+\begin{itemize}
+\item \textbf{Mixture of experts (MoE).} The single feed-forward layer is replaced by many smaller ``expert'' layers, and a learned router sends each token to only a few of them~\cite{shazeer2017,fedus2022}. This lets a model have many parameters while using only a small part of them for each token. Several hosted models in Chapters 7 to 9 are of this kind. For example, gpt-oss-120b has about 117 billion parameters but uses about 5.1 billion for each token~\cite{openai2025a}.
+\item \textbf{State-space models (SSMs).} These replace attention with a hidden state that is updated once per token, a little like a recurrent network but designed to train efficiently~\cite{gu2022}. Mamba makes this update depend on the current input, so the model can choose what to keep and what to forget~\cite{gu2024}. Because the Mamba models we use share training data and tokenizer with the Pythia transformers, they allow the controlled comparison in Chapter 10.
+\item \textbf{Hybrid models.} Recent models mix the two designs. Qwen3-Next-80B-A3B uses three linear-attention (Gated DeltaNet) layers for every standard attention layer~\cite{qwen2025}, and Nemotron 3 Super interleaves Mamba-2 layers with a few attention layers and mixture-of-experts layers~\cite{nvidia2026}. Both appear in Chapter 8, so not every model in that study is a pure transformer. We return to this point in Section 11.5.
+\item \textbf{Multimodal models.} Some models also accept images. An image encoder turns the picture into vectors that the language model reads together with the text tokens. Chapter 9 uses this to rate screenshots of mobile apps.
+\end{itemize}
+\section{Giving the Model Outside Information}
+A model's stored knowledge is fixed at training time and is weak on rare facts. Retrieval-augmented generation (RAG) addresses this by searching a document collection and placing the retrieved passages in the prompt~\cite{lewis2020}. Retrieval helps most on rare facts~\cite{kandpal2023,mallen2023}. It also creates a new question: what should the model do when a passage disagrees with what it learned? Earlier question-answering systems often ignored such passages and relied on memory~\cite{longpre2021}, while recent large models can be highly receptive to outside evidence that conflicts with their memory, as long as it is coherent~\cite{xie2024}. Chapter 10 tests this behaviour in matched attention and non-attention models.
+
+\section{Recent Direction: Reasoning Models}
+Since 2024, many models are trained to write out a long chain of reasoning before giving the final answer. DeepSeek-R1 showed that this behaviour can be developed largely through reinforcement learning, by rewarding the model when its final answer to a checkable problem, such as a maths question, is correct~\cite{guo2025}. Reasoning models score much higher on maths and coding tests. They do not remove hallucination. In OpenAI's own evaluation on PersonQA, a set of questions about people, the reasoning model o3 hallucinated on 33\% of questions and o4-mini on 48\%, against 16\% for the earlier o1; the report notes that o3 makes more claims overall, both correct and incorrect~\cite{openai2025b}. A reasoning chain is still produced one token at a time by the same kind of network, so the three mechanisms discussed in Chapter 4 still apply to it. Several of the hosted models in this thesis, such as gpt-oss-120b, Qwen3.6-27B and Nemotron 3 Super, support a reasoning mode.
+
+\section{Summary: What Each Part Does and Does Not Do}
+Table~\ref{tab:components} summarises the chapter. The right-hand column shows where each part is examined in this thesis. The pattern that matters for the rest of the thesis is that every part is built to make text likely and fluent, and none of them is built to check whether the text is true.
+
+\begin{table}[htbp]
+\centering
+\caption{The main parts of a large language model, what each does, what it does not do, and where this thesis examines it.}
+\label{tab:components}
+\small\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.35}\setlength{\aboverulesep}{0pt}\setlength{\belowrulesep}{0pt}
+\arrayrulecolor{muHead}\rowcolors{2}{muRow}{white}
+\begin{tabularx}{\linewidth}{@{\hspace{4pt}}Y Y Y Y@{\hspace{4pt}}}
+\toprule[1pt]
+\rowcolor{muHead}\thead{Part} & \thead{What it does} & \thead{What it does not do} & \thead{Examined in} \\
+\midrule[0pt]
+Tokenizer & Splits text into pieces from a fixed vocabulary & Keep rare words whole & Not tested \\
+Embeddings and position & Turn tokens into vectors and mark their order & Carry meaning beyond learned use & Not tested \\
+Self-attention & Moves information between positions by learned relevance & Check whether that information is true & Chapters 6 and 10 \\
+Feed-forward layers & Store and recall learned associations & Record how reliable an association is & Not tested directly \\
+Training objective (MLE) & Rewards likely next tokens & Reward true statements as such & Chapters 6 and 8 \\
+Decoding & Picks and writes one token at a time & Revise a token once written & Chapters 6 and 7 \\
+Post-training (RLHF, DPO) & Shapes helpfulness, tone and refusals & Add a fact-checking step & Chapter 8 (indirectly) \\
+Retrieval (RAG) & Adds outside text to the prompt & Verify that text & Chapter 10 \\
+\bottomrule[1pt]
+\end{tabularx}
+\arrayrulecolor{black}
+\end{table}
+\end{document}

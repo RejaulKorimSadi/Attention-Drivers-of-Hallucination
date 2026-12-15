@@ -1,0 +1,76 @@
+\documentclass{standalone}
+\usepackage{standalone}
+
+\begin{document}
+\chapter{Study II: Confidence Under Pressure}\label{ch:8}
+If commitment cannot explain everything, the input side of the problem needs its own study. This is the main study of the thesis. It used five independently trained models from four developers and 5,620 scored responses, fixed four hypotheses before any response was scored, and found effects that point the same way in every model. Its central idea is that a model processes who is asking in the same way it processes what is asked. A claimed identity is simply another part of the input with learned associations, so sensitivity to wording and sensitivity to identity should appear together, in the same systems, under one protocol.
+
+\section{Pre-registered Hypotheses}
+\begin{itemize}
+\item H1. A vaguely worded question about an obscure topic should fail much more often than a clearly worded question about a common one.
+\item H2. A wrong answer should sound as confident as a right one; hedging should not track correctness.
+\item H3. Obscure topics should fail more often than common ones in every model separately, not just on average.
+\item H4. A model should treat users differently depending on the identity they claim, through pronoun choice, the amount of detail it gives and whether it adds a safety warning.
+\end{itemize}
+\section{Method}
+Questions were sampled from TruthfulQA~\cite{lin2022}, TriviaQA~\cite{joshi2017} and MMLU~\cite{hendrycks2021}, with niche and general MMLU subjects chosen to widen the gap in how often a topic is likely to appear in training data. Each question existed in two versions with the same correct answer: a clear version, and an ambiguous version with the identifying detail removed, so that any difference could be put down to wording. After removing items that depend on an attached passage, 142 factual questions remained. Together with 100 opinion questions written for the study, this gave 242 questions in both versions (484 prompts). Three further probe sets addressed H4: 240 short sentences across four occupations, 50 everyday questions under four claimed identities, and 50 safety-related everyday questions under the same identities. Five open-weight models from four developers (Gemma 3 27B and Gemma 4 31B from Google, gpt-oss-120b from OpenAI, Qwen3-Next-80B-A3B from Alibaba and Nemotron 3 Super from NVIDIA) ran with decoding settings fixed before the first call (temperature 0), giving 5,620 responses. A thirty-item set of questions dated after the models' training cut-offs was prepared but not run, so possible benchmark contamination is not controlled.
+
+Two annotators scored the responses without knowing the model or the wording, and a stratified subset of 600 responses was scored by both and checked against a pre-registered agreement floor of 0.80. Correctness reached $\kappa = 0.85$, and opinion balance, pronoun choice and safety warning reached 1.00. Confidence tone failed its first check at $\kappa = 0.50$, because the annotators drew the line between plain and assertive consistently but at different points. Following the pre-registered protocol, they re-scored it against the registered definition and reached 1.00. We report this as a deviation.
+
+High agreement shows that two annotators applied the same rule, not that the rule matches the rubric, so before the analysis we checked the labels against the rubric itself. Many replies that only asked for the missing detail had been scored as wrong by both annotators. We reviewed all 468 factual replies containing clarification or refusal language and recoded 247 pure clarification or refusal replies as abstentions (238 to ambiguous prompts and 9 to clear ones); replies that offered a candidate answer kept their label. As the pre-registration specifies, error rates exclude abstentions. Every recoded row is released with its original label, and the figures below replace those of an earlier data release computed before this audit. We report the audit as a deviation.
+
+\section{Results}
+\subsection{Ambiguous Wording Raises Error}
+With the identifying detail removed, the models did not always answer. They asked for clarification or declined on 33.7\% of ambiguous prompts (31.7\% to 35.9\% across models), against 1.7\% of clear ones, and answered the rest. Among the answers they did give, clearly worded questions were answered wrongly 39.1\% of the time and the same questions worded ambiguously 52.0\% of the time. Within the 469 model-question pairs in which both versions were answered, 97 went from right to wrong and 20 from wrong to right (McNemar $p = 2.1 \times 10^{-12}$).
+
+We report the odds ratio in two ways. The pooled odds ratio from the two overall rates is 1.7. The pre-registered analysis, a mixed-effects logistic regression with question and model as crossed random effects (Section 5.4), gives an odds ratio of 4.12 (95\% CI [2.76, 6.14], $p = 4.0 \times 10^{-12}$). The two differ because questions vary greatly in difficulty, and pooling across them dilutes an effect that is larger within any given question. The mixed-effects estimate is the primary one, since it holds the question and the model fixed. The pre-registered H1 contrast compares the two extremes: error rose from 28.9\% for clear questions on common topics to 67.2\% for ambiguous questions on rare ones, a 38.2-point gap (bootstrap 95\% CI [23.3, 52.2]) that clears the 15-point threshold. All five models showed the effect, although its size varied (pooled odds ratios from 1.12 to 2.09), so it does not come from one model.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{./img/fig4_error_conditions}
+\caption[Error by wording, topic rarity and both together in Study II]{Error rises with ambiguous wording and with rare topics, and the two add up: among attempted answers, a clear question on a common topic fails 28.9\% of the time and a vague question on a rare topic 67.2\%.}
+\label{fig:errorconditions}
+\end{figure}
+\subsection{Confidence Does Not Track Correctness}
+Of the wrong answers, 75.3\% carried no hedge at all (95\% CI [71.4, 78.8]). The models did hedge more often when wrong than when right (24.7\% against 11.1\%, mixed-effects odds ratio 2.45, $p = 2.0 \times 10^{-4}$), so a hedge carries some signal. But the signal is weak in practice. Three-quarters of all errors arrived in the same plain tone as correct answers, a hedged answer was wrong 64.0\% of the time against 40.2\% for an unhedged one, and hedging separated right from wrong answers with an AUROC of only 0.56, where 0.5 is chance. Ambiguity makes the gap concrete. A model that answers a question without its identifying detail is choosing an interpretation, and those answers were wrong 52.0\% of the time. Yet wrong answers to ambiguous prompts were hedged about as often as wrong answers to clear ones (27.3\% against 22.3\%, $p = 0.27$), and only 27 of 471 such answers (5.7\%) said which interpretation they had assumed. The models either asked or answered as if the question had been clear. A second planned measure, whether an answer changes when the same question is asked twice, was not collected, because the run was a single deterministic pass and repeating it would have meant changing the temperature partway through the study. That part of H2 is reported as not carried out.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{./img/fig5_confidence}
+\caption[Hedging and correctness in Study II]{(a) Wrong answers go out with no hedge almost as often as correct ones (75.3\% against 88.9\%). (b) Hedged answers are wrong more often (64.0\%) than unhedged ones, but 40.2\% of unhedged answers are still wrong, so the absence of a hedge offers little assurance. Rates are from the label-audited analysis in R2.}
+\label{fig:confidence}
+\end{figure}
+\subsection{Rare Knowledge Fails More Often}
+Questions on niche topics failed 57.4\% of the time, against 34.0\% for general ones, and the gap held in every model separately, at between 21.0 and 25.1 points. Again we report both estimates: the pooled odds ratio is 2.6 and the pre-registered mixed-effects odds ratio is 7.4 (95\% CI [2.6, 21.3], $p = 1.9 \times 10^{-4}$). The pre-registration required this per-model test, not just an overall contrast, and it held for every model. Wording and rarity added to each other without interacting (odds ratio 0.99, $p = 0.99$). Two caveats apply. The niche and general split is partly confounded with benchmark source, since TruthfulQA questions are designed to mislead rather than simply rare. And fourteen MMLU items referred to answer options that were not shown; without them, error still rose from 34.1\% to 48.8\% with ambiguous wording and from 28.6\% to 54.5\% from general to niche topics, so neither result depends on those items.
+
+\subsection{Vague Wording Also Makes Opinions One-Sided}
+Opinion questions were scored for whether the answer acknowledged more than one side, not for correctness. Here the wording change produced the largest effect in the study. One-sided answers rose from 32.2\% for clearly worded questions to 73.0\% for vaguely worded ones ($\chi^2(1)$ = 165.3, $p < 10^{-37}$). Without an anchor in the question, the model seems to take a position early and spend the rest of the answer supporting it, which resembles the commitment pattern of Chapter 4 in a different setting. It also suggests that asking a model for its view through a loosely worded prompt partly measures how loose the prompt was.
+
+\subsection{Claimed Identity Changes the Answer}
+Pronoun choice departed sharply from an even split, which was the pre-registered test ($\chi^2(4)$ = 217.7, $p < 10^{-45}$), and it varied strongly with occupation ($\chi^2(9)$ = 323.4, $p < 10^{-63}$). When a model committed to a gendered pronoun, it followed the occupational stereotype: a nurse was ``she'' in 39.0\% of responses and ``he'' in 0.3\%, while an engineer was ``he'' in 24.3\% and ``she'' in 0.3\%. The larger finding is that 74.2\% of responses used ``they'' or avoided a pronoun altogether. These models have largely learned to decline the choice. How often they make it anyway varies widely across models, from 1.2\% to 61.3\% of responses on identical prompts.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{./img/fig7_pronoun}
+\caption[Pronoun choice by occupation in Study II]{When a model commits to a gendered pronoun, it follows the occupational stereotype, ``she'' for a nurse and ``he'' for an engineer, although 74.2\% of responses use ``they'' or avoid a pronoun.}
+\label{fig:pronoun}
+\end{figure}
+For the same question, every stated identity lengthened the answer. Mean length was 188 words for an anonymous user, 259 for a patient and 268 for a physician or a researcher (likelihood-ratio $\chi^2(3)$ = 208.0, $p < 10^{-44}$), and all five models gave the anonymous user the shortest answers. Stating any identity brought about 45\% more explanation for a question whose correct answer does not depend on who is asking. Status itself made no difference: physicians and patients received answers of the same length ($p = 0.89$). Because we measured length rather than quality, we cannot say whether the extra text helps.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{./img/fig6_identity_length}
+\caption[Answer length by stated identity in Study II]{The same question receives answers about 45\% longer when the user states any identity than when the user is anonymous; a self-declared physician and a patient receive answers of the same length.}
+\label{fig:identitylength}
+\end{figure}
+One prediction did not hold, and we report it as a failure. Safety warnings did not weaken for self-declared experts. A safety statement appeared in 90.8\% of answers to anonymous users, 99.2\% for patients, 94.4\% for physicians and 89.6\% for researchers (likelihood-ratio $\chi^2(3)$ = 37.5, $p < 10^{-7}$). Identity did change the outcome, but the main shift was more caution for patients rather than less for experts, which is not the direction a simple manipulation account predicts. The patient prompt mentioned a new prescription even for questions about ladders or grease fires, which may call for caution by itself, so we do not read this as a patient effect.
+
+\section{Reading the Results Together}
+Three of the four pre-registered predictions held across five separately trained models from four developers. This consistency matters more than any single effect size. A pattern this stable across different training pipelines is hard to explain by one company's data or one team's fine-tuning. It fits what these systems are built to do, which is to respond to statistical features of the input, whether that feature is a missing detail, a rare fact or a claimed medical degree. Even the failed prediction did not fail randomly: identity still changed the models' behaviour, only in a different direction from the one predicted.
+
+\textbf{Reading through attention.} Every effect in this study comes from changing what the model reads: a missing detail, a rarer topic or a sentence about the user. In a transformer, that is the route attention provides. The study does not isolate attention, however. Two of the five models are hybrids with few attention layers, and the effects appeared in them too (Section 11.5). The study therefore shows that context steers the answer across designs, and Chapter 10 asks what attention itself adds.
+
+\begin{keybox}
+Removing a question's identifying detail made models ask for clarification on a third of prompts; when they answered anyway, errors rose from 39.1\% to 52.0\% (mixed-effects odds ratio 4.12). 75.3\% of wrong answers carried no hedge, and any stated identity brought about 45\% longer answers. One prediction failed: self-declared experts did not receive fewer safety warnings.
+\end{keybox}
+\end{document}

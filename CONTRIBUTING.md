@@ -1,6 +1,6 @@
 # Contributing
 
-Thank you for looking at **MRI of a Mad Machine: The Structural Origins of Hallucination**.
+Thank you for looking at **Attention Mechanisms as Structural Drivers of Hallucination in Large Language Models**.
 
 - **Found a number that does not reproduce?** Open a *Reproduction problem* issue with the command you ran and its full output.
 - **Have a question about the design or the data?** Open a *Question* issue.

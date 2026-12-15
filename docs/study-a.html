@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The Attention Ablation Test · Study A of MRI of a Mad Machine</title><meta name="description" content="The Attention Ablation Test · Study A of MRI of a Mad Machine">
-<meta property="og:title" content="The Attention Ablation Test · Study A of MRI of a Mad Machine"><meta property="og:image" content="assets/hero-dark.svg">
+<title>The Attention Ablation Test · Study A of Attention as a Structural Driver of Hallucination</title><meta name="description" content="The Attention Ablation Test · Study A of Attention as a Structural Driver of Hallucination">
+<meta property="og:title" content="The Attention Ablation Test · Study A of Attention as a Structural Driver of Hallucination"><meta property="og:image" content="assets/hero-dark.svg">
 <style>
 nav{position:sticky;top:0;z-index:5;background:rgba(6,8,12,.92);backdrop-filter:blur(6px);border-bottom:1px solid #1C2531;text-align:center;padding:10px 8px;font:12px/1.6 JetBrains Mono,Consolas,monospace;letter-spacing:1px}
 nav a{color:#8B98A7;text-decoration:none;margin:0 10px}nav a.on{color:#6FE3D3}nav a:hover{color:#ECF0F3}
@@ -13,9 +13,9 @@ blockquote{border-left:3px solid #FF5D4F;background:#0E131A;margin:16px 0;paddin
 details{background:#0E131A;border:1px solid #1C2531;border-radius:10px;padding:10px 16px;margin:14px 0}summary{cursor:pointer;color:#ECF0F3}
 #viewer{background:radial-gradient(circle at 50% 45%,#0f2a2a,#06080C 70%);border:1px solid #1C2531;border-radius:16px;padding:10px;text-align:center}
 #cv{width:100%;max-width:900px;cursor:grab;touch-action:none}.cap{color:#8B98A7;font:12px Consolas,monospace;letter-spacing:1px;padding:6px}
-</style></head><body><nav><a href="index.html">THESIS</a><a href="study-a.html" class="on">STUDY A</a><a href="study-b.html">STUDY B</a><a href="study-c.html">STUDY C</a><a href="intro.html">INTRO EXAMPLE</a><a href="verification.html">VERIFICATION</a><a href="https://github.com/RejaulKorimSadi/MRI-of-a-Mad-Machine">GITHUB ↗</a></nav><main><div align="center">
+</style></head><body><nav><a href="index.html">THESIS</a><a href="study-a.html" class="on">STUDY A</a><a href="study-b.html">STUDY B</a><a href="study-c.html">STUDY C</a><a href="intro.html">INTRO EXAMPLE</a><a href="verification.html">VERIFICATION</a><a href="https://github.com/RejaulKorimSadi/Attention-Drivers-of-Hallucination">GITHUB ↗</a></nav><main><div align="center">
 
-<p><sub><a href="index.html">MRI of a Mad Machine</a> ›
+<p><sub><a href="index.html">Attention as a Structural Driver of Hallucination</a> ›
 <a href="index.html#09-inside-this-repository">evidence</a> › <b>Study A ·
 The Attention Ablation Test</b></sub></p>
 <picture>
@@ -29,10 +29,9 @@ The Attention Ablation Test</b></sub></p>
 <p><a href="#03-results"><img alt="2.8B result" src="https://img.shields.io/badge/2.8B-650_vs_566_·_p_%3D_2.5e--20-FF5D4F?style=for-the-badge&labelColor=0E131A"></a>
 <a href="#03-results"><img alt="free recall" src="https://img.shields.io/badge/FREE_RECALL-3_vs_3_·_p_%3D_1.000-6FE3D3?style=for-the-badge&labelColor=0E131A"></a>
 <a href="#02-design"><img alt="models" src="https://img.shields.io/badge/MODELS-14_·_ONE_8_GB_GPU-F2B460?style=for-the-badge&labelColor=0E131A"></a>
-<a href="https://github.com/RejaulKorimSadi/MRI-of-a-Mad-Machine/blob/HEAD/LICENSE-DATA.md"><img alt="license" src="https://img.shields.io/badge/CODE-MIT_·_DATA_CC_BY_4.0-7AA7FF?style=for-the-badge&labelColor=0E131A"></a>
-<a href="https://rejaulkorimsadi.github.io/MRI-of-a-Mad-Machine/study-a.html"><img alt="Website" src="https://img.shields.io/badge/WEBSITE-3D_VIEW-ECF0F3?style=for-the-badge&labelColor=0E131A"></a></p>
-<p><sub>Study A of the B.Sc. thesis <a href="index.html"><b><i>MRI of a Mad
-Machine: The Structural Origins of Hallucination</i></b></a> ·
+<a href="https://github.com/RejaulKorimSadi/Attention-Drivers-of-Hallucination/blob/HEAD/LICENSE-DATA.md"><img alt="license" src="https://img.shields.io/badge/CODE-MIT_·_DATA_CC_BY_4.0-7AA7FF?style=for-the-badge&labelColor=0E131A"></a>
+<a href="https://rejaulkorimsadi.github.io/Attention-Drivers-of-Hallucination/study-a.html"><img alt="Website" src="https://img.shields.io/badge/WEBSITE-3D_VIEW-ECF0F3?style=for-the-badge&labelColor=0E131A"></a></p>
+<p><sub>Study A of the B.Sc. thesis <a href="index.html"><b><i>Attention Mechanisms as Structural Drivers of Hallucination in Large Language Models</i></b></a> ·
 Department of CSE, Metropolitan University, Sylhet</sub></p>
 <p><sub><a href="#01-the-question">Question</a> ·
 <a href="#02-design">Design</a> · <a href="#03-results">Results</a> ·
@@ -286,7 +285,7 @@ class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb1-
 <div class="sourceCode" id="cb2"><pre
 class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>py <span class="op">-</span>3<span class="op">.</span><span class="fu">12</span> <span class="op">-</span>m venv p5env<span class="op">;</span> <span class="op">.</span>\p5env\Scripts\Activate<span class="op">.</span><span class="fu">ps1</span><span class="op">;</span> pip install <span class="op">--</span>index<span class="op">-</span>url https<span class="op">://</span>download<span class="op">.</span><span class="fu">pytorch</span><span class="op">.</span><span class="fu">org</span><span class="op">/</span>whl<span class="op">/</span>cu128 torch<span class="op">;</span> pip install <span class="op">-</span>r requirements<span class="op">.</span><span class="fu">txt</span><span class="op">;</span> python code\run_free_recall<span class="op">.</span><span class="fu">py</span> run <span class="op">--</span>model EleutherAI<span class="op">/</span>pythia<span class="op">-</span>2<span class="op">.</span><span class="fu">8b</span> <span class="op">--</span>pool <span class="kw">data</span>\questions<span class="op">.</span><span class="fu">json</span> <span class="op">--</span>out <span class="kw">data</span>\outputs_pythia_2_8b<span class="op">.</span><span class="fu">json</span><span class="op">;</span> python code\run_free_recall<span class="op">.</span><span class="fu">py</span> run <span class="op">--</span>model state<span class="op">-</span>spaces<span class="op">/</span>mamba<span class="op">-</span>2<span class="op">.</span><span class="fu">8b</span><span class="op">-</span>hf <span class="op">--</span>pool <span class="kw">data</span>\questions<span class="op">.</span><span class="fu">json</span> <span class="op">--</span>out <span class="kw">data</span>\outputs_mamba_2_8b<span class="op">.</span><span class="fu">json</span></span></code></pre></div>
 <p>For the 14-model context probe see <a
-href="https://github.com/RejaulKorimSadi/MRI-of-a-Mad-Machine/blob/HEAD/evidence/study_A_attention_ablation/study1b/README.md"><code>study1b/README.md</code></a> (about 3–4
+href="https://github.com/RejaulKorimSadi/Attention-Drivers-of-Hallucination/blob/HEAD/evidence/study_A_attention_ablation/study1b/README.md"><code>study1b/README.md</code></a> (about 3–4
 hours for all 14 models; <code>run_probe.py</code> resumes from existing
 files).</p>
 <br>
@@ -405,11 +404,11 @@ class="sourceCode bibtex"><code class="sourceCode bibtex"><span id="cb4-1"><a hr
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">title</span>  = {The Attention Ablation Test},</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">author</span> = {Sadi, Md. Rejaul Korim and Tasin, Toufiqur Rahman and Chowdhury, Dewan Fahad},</span>
 <span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">year</span>   = {2026},</span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">howpublished</span> = {<span class="ch">\url</span>{https://github.com/RejaulKorimSadi/MRI-of-a-Mad-Machine/tree/main/evidence/study_A_attention_ablation}},</span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>  <span class="dt">note</span>   = {Study A of the B.Sc. thesis &quot;MRI of a Mad Machine: The Structural Origins of Hallucination&quot;, Metropolitan University, Sylhet}</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">howpublished</span> = {<span class="ch">\url</span>{https://github.com/RejaulKorimSadi/Attention-Drivers-of-Hallucination/tree/main/evidence/study_A_attention_ablation}},</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>  <span class="dt">note</span>   = {Study A of the B.Sc. thesis &quot;Attention Mechanisms as Structural Drivers of Hallucination in Large Language Models&quot;, Metropolitan University, Sylhet}</span>
 <span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
 <p>The full thesis, with Studies B and C, is one level up: <a
-href="index.html">MRI of a Mad Machine</a>. The experiment is also reported
+href="index.html">Attention as a Structural Driver of Hallucination</a>. The experiment is also reported
 in <strong>R1</strong>: Sadi, Tasin and Naeem, <em>From Architecture to
 Output: Testing the Structural Origins of Hallucination and the
 Amplifying Role of Data</em>, under review at NEJLT, <a
@@ -426,11 +425,11 @@ href="https://arxiv.org/abs/2606.07537">arXiv:2606.07537</a>.</p>
 <a href="study-b.html">Study B · Commitment repair</a>
 · <a href="study-c.html">Study C · Confidence and
 identity</a> · <a href="verification.html">Verification</a> ·
-<a href="https://github.com/RejaulKorimSadi/MRI-of-a-Mad-Machine/blob/HEAD/thesis/MRI_of_a_Mad_Machine_Thesis.pdf">Thesis
+<a href="https://github.com/RejaulKorimSadi/Attention-Drivers-of-Hallucination/blob/HEAD/thesis/Attention_Hallucination_Thesis.pdf">Thesis
 PDF</a></sub></p>
 </div>
 
-<p style="text-align:center;color:#8B98A7;font-size:13px">Source, data and code: <a href="https://github.com/RejaulKorimSadi/MRI-of-a-Mad-Machine">github.com/RejaulKorimSadi/MRI-of-a-Mad-Machine</a></p></main>
+<p style="text-align:center;color:#8B98A7;font-size:13px">Source, data and code: <a href="https://github.com/RejaulKorimSadi/Attention-Drivers-of-Hallucination">github.com/RejaulKorimSadi/Attention-Drivers-of-Hallucination</a></p></main>
 <script type="text/plain" id="stl">solid attention_vs_state_space
  facet normal 0.000 0.000 -1.000
   outer loop

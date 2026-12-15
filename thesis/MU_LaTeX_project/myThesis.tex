@@ -1,0 +1,53 @@
+\documentclass[a4paper,oneside,11pt]{report}
+\usepackage{myStyle}
+\usepackage{thesisExtras}
+
+\begin{document}
+\pagenumbering{Alph}
+\pagestyle{empty}
+\input{./tex/frontPages}
+\clearpage
+\pagestyle{plain}
+\clearpage\pagenumbering{Roman}
+\addcontentsline{toc}{section}{Abstract}
+\input{./tex/abstract}
+\clearpage
+\addcontentsline{toc}{section}{Acknowledgements}
+\input{./tex/acknowledgements}
+\clearpage
+\addcontentsline{toc}{section}{Table of Contents}
+\tableofcontents
+\clearpage
+\addcontentsline{toc}{section}{\listtablename}
+\listoftables
+\clearpage
+\addcontentsline{toc}{section}{\listfigurename}
+\listoffigures
+\clearpage
+\addcontentsline{toc}{section}{List of Abbreviations}
+\input{./tex/abbreviations}
+\clearpage\pagenumbering{arabic}
+
+\input{./tex/chapter01}
+\input{./tex/chapter02}
+\input{./tex/chapter03}
+\input{./tex/chapter04}
+\input{./tex/chapter05}
+\input{./tex/chapter06}
+\input{./tex/chapter07}
+\input{./tex/chapter08}
+\input{./tex/chapter09}
+\input{./tex/chapter10}
+\input{./tex/chapter11}
+\input{./tex/chapter12}
+
+\clearpage
+\addcontentsline{toc}{chapter}{References}
+\renewcommand\bibname{References}
+\bibliographystyle{IEEEtran}
+\bibliography{IEEEabrv, ref_file}
+\begin{appendices}
+	\input{./tex/appendix}
+\end{appendices}
+
+\end{document}
