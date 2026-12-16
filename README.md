@@ -14,7 +14,7 @@
 <a href="#09-inside-this-repository"><img alt="Open data" src="https://img.shields.io/badge/DATA_+_CODE-OPEN-7AA7FF?style=for-the-badge&labelColor=0E131A"></a>
 <a href="https://rejaulkorimsadi.github.io/Attention-Drivers-of-Hallucination/"><img alt="Website" src="https://img.shields.io/badge/WEBSITE-3D_VIEW-ECF0F3?style=for-the-badge&labelColor=0E131A"></a>
 
-<sub><b>B.Sc. thesis</b> · Department of Computer Science and Engineering · Metropolitan University, Sylhet · December 2026</sub>
+<sub><b>B.Sc. thesis.</b> · Department of Computer Science and Engineering · Metropolitan University, Sylhet · December 2026</sub>
 
 <sub><a href="#01-the-claim">The claim</a> · <a href="#02-the-scan-result">Scan result</a> · <a href="#04-study-a--attention">Study A</a> · <a href="#05-study-b--commitment">Study B</a> · <a href="#06-study-c--the-surface">Study C</a> · <a href="#07-how-a-confident-error-is-assembled">Synthesis</a> · <a href="#08-every-number-is-checked">Verification</a> · <a href="#3d-model">3D model</a> · <a href="#10-reproduce-it">Reproduce</a></sub>
 
