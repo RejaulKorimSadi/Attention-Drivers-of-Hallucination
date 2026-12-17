@@ -31,7 +31,7 @@
   <img src="assets/d01-dark.svg" width="100%" alt="01 The claim">
 </picture>
 
-Ask GPT-2 who created Python and it answers, without hesitation, **"the late Paul Graham."** The answer is Guido van Rossum. The sentence is fluent, specific and completely confident, and nothing in its wording says it is wrong.
+Ask     GPT-2 who created Python and it answers, without hesitation, **"the late Paul Graham."** The answer is Guido van Rossum. The sentence is fluent, specific and completely confident, and nothing in its wording says it is wrong.
 
 The usual taxonomies sort errors like this by how the output relates to a source. They do not say **which part of the model** produced the error, so they cannot say where to intervene. This thesis treats the model the way a radiologist treats a patient in a scanner: **change one component at a time, hold everything else fixed, and watch which errors change.**
 
