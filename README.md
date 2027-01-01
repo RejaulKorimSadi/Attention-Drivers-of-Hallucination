@@ -2296,6 +2296,11 @@ Re-run the architecture study itself: see [`evidence/study_A_attention_ablation/
 - [Open the live deck in your browser](https://rejaulkorimsadi.github.io/Attention-Drivers-of-Hallucination/defense.html): press F for full screen, → for the next slide, N for speaker notes, T for the timer.
 - [`presentation/`](presentation/): the same deck as HTML and PowerPoint, a PDF backup and one PDF per presenter.
 
+**Datasets on other platforms**
+- Study A: [Hugging Face](https://huggingface.co/datasets/rejaulkorimsadi/attention-ablation-test) · [Kaggle](https://www.kaggle.com/datasets/mdrejaulkorimsadi/attention-ablation-test)
+- Study B: [Hugging Face](https://huggingface.co/datasets/rejaulkorimsadi/commitment-test-llm-hallucination) · [Kaggle](https://www.kaggle.com/datasets/mdrejaulkorimsadi/commitment-test-llm-hallucination)
+- Study C: [Hugging Face](https://huggingface.co/datasets/rejaulkorimsadi/wrong-with-confidence-llm) · [Kaggle](https://www.kaggle.com/datasets/mdrejaulkorimsadi/wrong-with-confidence-llm)
+
 **Research behind the thesis**
 - **R1.** Sadi, Tasin and Naeem. *From Architecture to Output: Testing the Structural Origins of Hallucination and the Amplifying Role of Data.* Under review, NEJLT. [arXiv:2606.07537](https://arxiv.org/abs/2606.07537). Studies A and B.
 - **R2.** Sadi, Tasin, Naeem, Chowdhury and Chowdhury. *Wrong with Confidence: Measuring Hallucination, Overconfidence and Identity-Conditioned Behaviour in Large Language Models.* Under review, PeerJ Computer Science. [arXiv:2611.18728](https://arxiv.org/abs/2611.18728). OSF registration [10.17605/OSF.IO/CS967](https://doi.org/10.17605/OSF.IO/CS967). Study C.
